@@ -23,14 +23,14 @@ export default function LandingPage() {
   useEffect(() => {
     setMounted(true)
     fetchContent()
-    
+
     // Mark user as visited when they reach the welcome page
     localStorage.setItem('ag-movies-visited', 'true')
   }, [])
 
   const fetchContent = async () => {
     const supabase = createClient()
-    
+
     try {
       // Check subscription status
       const { data: { user } } = await supabase.auth.getUser()
@@ -40,7 +40,7 @@ export default function LandingPage() {
           .select("is_subscribed")
           .eq("id", user.id)
           .single()
-        
+
         if (profile?.is_subscribed) {
           setIsSubscribed(true)
         }
@@ -64,10 +64,10 @@ export default function LandingPage() {
 
       const movies = moviesResult.data || []
       const tvShows = tvShowsResult.data || []
-      
+
       setFeaturedMovies(movies)
       setFeaturedTVShows(tvShows)
-      
+
       // Mix movies and TV shows for trending
       const mixed = [...movies.slice(0, 5), ...tvShows.slice(0, 5)].sort((a, b) => 
         (b.vote_average || 0) - (a.vote_average || 0)
@@ -117,17 +117,7 @@ export default function LandingPage() {
           <Top10Section items={trendingContent} />
         </div>
 
-        {/* Ad Section */}
-        {!isSubscribed && (
-          <div className="container mx-auto px-4 my-12 flex justify-center">
-            <div id="container-fe2f7c0bf802573cd9dc38fff5dcf974"></div>
-            <Script 
-              src="https://pl29683284.effectivecpmnetwork.com/fe2f7c0bf802573cd9dc38fff5dcf974/invoke.js" 
-              strategy="afterInteractive"
-              data-cfasync="false"
-            />
-          </div>
-        )}
+
 
         <div className="container mx-auto px-4">
           {/* Featured Movies Section */}
@@ -147,7 +137,7 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
-              
+
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 px-4 md:px-8">
                 {featuredMovies.slice(0, 6).map((movie) => (
                   <PosterCard key={movie.id} item={movie} />
@@ -173,7 +163,7 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
-              
+
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 px-4 md:px-8">
                 {featuredTVShows.slice(0, 6).map((show) => (
                   <PosterCard key={show.id} item={show} />
@@ -183,17 +173,7 @@ export default function LandingPage() {
           )}
         </div>
 
-        {/* Ad Section */}
-        {!isSubscribed && (
-          <div className="container mx-auto px-4 my-16 flex justify-center">
-            <div id="container-fe2f7c0bf802573cd9dc38fff5dcf974"></div>
-            <Script 
-              src="https://pl29683284.effectivecpmnetwork.com/fe2f7c0bf802573cd9dc38fff5dcf974/invoke.js" 
-              strategy="afterInteractive"
-              data-cfasync="false"
-            />
-          </div>
-        )}
+
 
         {/* Subscription Section relocated to bottom */}
         <section className="relative py-32 bg-black overflow-hidden mt-12">
@@ -222,7 +202,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex-shrink-0 w-full md:w-2/5 flex justify-center items-center">
                 <div className="relative group">
                   <img 

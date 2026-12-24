@@ -67,7 +67,12 @@ export function SpotlightSection({ item, isLoading }: SpotlightSectionProps) {
 
   const bgImage = getTMDBImageUrl(item.backdrop_path || "", "original") || getTMDBImageUrl(item.poster_path || "", "original")
   const title = 'title' in item ? item.title : item.name
-  const releaseDate = 'release_date' in item ? item.release_date : item.first_air_date
+  const releaseDate =
+  "release_date" in item
+    ? item.release_date
+    : "first_air_date" in item
+      ? item.first_air_date
+      : undefined
   const runtime = 'runtime' in item ? item.runtime : undefined
   const seasons = 'number_of_seasons' in item ? item.number_of_seasons : undefined
 

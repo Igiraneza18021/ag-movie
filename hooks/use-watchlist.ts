@@ -60,24 +60,26 @@ function normalizeWatchlistRow(
   likedKeys: Set<string>,
   progressByItemKey: Map<string, WatchProgressEntry | TVShowProgressEntry>,
 ): WatchlistEntry {
+  const movie = row.movie ?? null
+  const tvShow = row.tv_show ?? null
   const media: WatchlistMediaSummary =
     row.item_type === "movie"
       ? {
-          id: row.movie_id ?? row.movie?.id ?? "",
+          id: row.movie_id ?? movie?.id ?? "",
           type: "movie",
-          title: row.movie?.title ?? "Untitled movie",
-          poster_path: row.movie?.poster_path ?? null,
-          vote_average: row.movie?.vote_average ?? null,
-          release_date: row.movie?.release_date ?? null,
+          title: movie?.title ?? "Untitled movie",
+          poster_path: movie?.poster_path ?? null,
+          vote_average: movie?.vote_average ?? null,
+          release_date: movie?.release_date ?? null,
         }
       : {
-          id: row.tv_show_id ?? row.tv_show?.id ?? "",
+          id: row.tv_show_id ?? tvShow?.id ?? "",
           type: "tv",
-          title: row.tv_show?.name ?? "Untitled show",
-          poster_path: row.tv_show?.poster_path ?? null,
-          vote_average: row.tv_show?.vote_average ?? null,
-          first_air_date: row.tv_show?.first_air_date ?? null,
-          number_of_episodes: row.tv_show?.number_of_episodes ?? null,
+          title: tvShow?.name ?? "Untitled show",
+          poster_path: tvShow?.poster_path ?? null,
+          vote_average: tvShow?.vote_average ?? null,
+          first_air_date: tvShow?.first_air_date ?? null,
+          number_of_episodes: tvShow?.number_of_episodes ?? null,
         }
 
   const progressKey = getWatchlistItemKey(row.item_type, media.id)
@@ -148,21 +150,12 @@ export function useWatchlist() {
             liked,
             created_at,
             updated_at,
-            movie:movies (
-              id,
-              title,
-              poster_path,
-              release_date,
-              vote_average
-            ),
-            tv_show:tv_shows (
-              id,
-              name,
-              poster_path,
-              first_air_date,
-              vote_average,
-              number_of_episodes
-            )
+              movie:movies (
+                id, title, poster_path, release_date, vote_average
+              ),
+              tv_show:tv_shows (
+                id, name, poster_path, first_air_date, vote_average, number_of_episodes
+              )
           `,
         )
         .eq("user_id", currentUserId)
@@ -175,7 +168,7 @@ export function useWatchlist() {
         return
       }
 
-      const rows = (data as RawWatchlistRow[] | null) ?? []
+      const rows = (data as unknown as RawWatchlistRow[] | null) ?? []
       const movieIds = rows.map((row) => row.movie_id).filter((value): value is string => Boolean(value))
       const tvShowIds = rows.map((row) => row.tv_show_id).filter((value): value is string => Boolean(value))
 

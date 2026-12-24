@@ -12,12 +12,12 @@ export default async function ComingSoonPage() {
       .select("*")
       .eq("status", "coming_soon")
       .or("part_number.is.null,part_number.eq.1") // Only show standalone movies or Part 1
-      .order("scheduled_release", { ascending: true, nullsLast: true }),
+      .order("scheduled_release", { ascending: true, nullsFirst: false }),
     supabase
       .from("tv_shows")
       .select("*")
       .eq("status", "coming_soon")
-      .order("scheduled_release", { ascending: true, nullsLast: true }),
+      .order("scheduled_release", { ascending: true, nullsFirst: false }),
   ])
 
   const comingSoonItems = [

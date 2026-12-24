@@ -115,12 +115,11 @@ export function PortraitCategoryRow({ title, items }: PortraitCategoryRowProps) 
           className="flex gap-3 sm:gap-4 overflow-x-auto overflow-y-hidden scrollbar-hide py-4 pl-4 -ml-4 hidden md:flex"
           onScroll={handleScroll}
           style={{
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            WebkitScrollbar: { display: 'none' },
-            touchAction: 'pan-x pan-y pinch-zoom',
-            scrollBehavior: 'smooth'
-          }}
+  scrollbarWidth: 'none',
+  msOverflowStyle: 'none',
+  touchAction: 'pan-x pan-y pinch-zoom',
+  scrollBehavior: 'smooth'
+}}
         >
           {items.map((it, index) => {
             const mt = 'title' in it ? 'movie' : 'tv'

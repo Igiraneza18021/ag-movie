@@ -44,7 +44,7 @@ export function getShareBaseUrl() {
 }
 
 export function getShareTitle(item: ShareableItem, mediaType: MediaType) {
-  return mediaType === "movie" ? item.title : item.name
+  return "title" in item ? item.title : item.name
 }
 
 export function getShareUrl(item: ShareableItem, mediaType: MediaType) {

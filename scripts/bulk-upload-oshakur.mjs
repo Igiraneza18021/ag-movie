@@ -23,7 +23,7 @@ let dryRunMode = true
 let supabase = null
 let currentAuditRunId = null
 let pendingChangeLogs = []
-const MAX_PREVIEW_CHANGES = 12
+const MAX_PREVIEW_CHANGES = 150
 
 function parseScalar(raw) {
   if (raw == null) return null
@@ -32,6 +32,24 @@ function parseScalar(raw) {
   if (value === "LOOKUP_REQUIRED") return null
   return value
 }
+
+
+function parseWebUrl(raw) {
+  const value = parseScalar(raw)?.replace(/&amp;/gi, "&")
+  if (!value) return null
+
+  try {
+    const url = new URL(value)
+
+    if (!["http:", "https:"].includes(url.protocol)) return null
+    if (!url.hostname || url.username || url.password) return null
+
+    return url.href
+  } catch {
+    return null
+  }
+}
+
 
 function parseNumeric(raw) {
   const value = parseScalar(raw)
@@ -85,12 +103,12 @@ function parseMoviesSection(title, block) {
   const partRows = parseMarkdownTable(moviePartsMatch[1]).map((row) => ({
     partNumber: parseNumeric(row.part_number),
     sourceTitle: parseScalar(row.source_title),
-    sourcePageUrl: parseScalar(row.source_page_url),
+    sourcePageUrl: parseWebUrl(row.source_page_url),
+    embedUrl: parseWebUrl(row.embed_url),
+    downloadUrl: parseWebUrl(row.download_url),
     narratorGuess: parseScalar(row.narrator_guess) === "UNSPECIFIED" ? null : parseScalar(row.narrator_guess),
     realTmdbId: parseNumeric(row.real_tmdb_id),
     importTmdbId: parseNumeric(row.import_tmdb_id),
-    embedUrl: parseScalar(row.embed_url),
-    downloadUrl: parseScalar(row.download_url),
   })).filter((row) => row.importTmdbId && row.embedUrl)
 
   const realTmdbId = parseNumeric(parseTopLevelField(block, "real_tmdb_id"))
@@ -160,16 +178,21 @@ function parseTvSection(title, block) {
 
     const episodeTableMatch = body.match(/- episode_rows:\n([\s\S]*)$/)
     const episodeRows = episodeTableMatch ? parseMarkdownTable(episodeTableMatch[1]) : []
-    const parsedEpisodes = episodeRows.map((row) => ({
-      tmdb_id: parseNumeric(row.tmdb_episode_id),
-      episode_number: parseNumeric(row.episode_number),
-      season_number: parseNumeric(row.season_number),
-      name: parseScalar(row.canonical_episode_name),
-      embed_url: parseScalar(row.embed_url),
-      download_url: parseScalar(row.download_url),
-      source_title: parseScalar(row.source_title),
-      source_page_url: parseScalar(row.source_page_url),
-    })).filter((episode) => episode.tmdb_id && episode.episode_number && episode.season_number && episode.embed_url)
+
+const parsedEpisodes = episodeRows.map((row) => ({
+  tmdb_id: parseNumeric(row.tmdb_episode_id),
+  episode_number: parseNumeric(row.episode_number),
+  season_number: parseNumeric(row.season_number),
+  embed_url: parseWebUrl(row.embed_url),
+  download_url: parseWebUrl(row.download_url),
+  source_page_url: parseWebUrl(row.source_page_url),
+  name: parseScalar(row.canonical_episode_name),
+  source_title: parseScalar(row.source_title),
+})).filter((episode) =>
+  episode.episode_number != null &&
+  episode.season_number != null &&
+  !isBlank(episode.embed_url)
+)
 
     if (parsedEpisodes.length === 0) continue
 
@@ -275,6 +298,7 @@ function recordQueuedChange(summary, change) {
   pushPreviewChange(summary, change)
 }
 
+
 function mergeReplaceableLinkFields(existing, desired, allowedFields, context, summary) {
   const patch = {}
 
@@ -283,29 +307,36 @@ function mergeReplaceableLinkFields(existing, desired, allowedFields, context, s
     if (isBlank(nextValue)) continue
 
     const currentValue = existing[field]
-    if (currentValue === nextValue) continue
 
-    patch[field] = nextValue
+const normalizeComparableUrl = (value) =>
+  String(value ?? "").replace(/&amp;/gi, "&")
 
-    if (!isBlank(currentValue)) {
-      summary.linkOverwrites += 1
-      const change = {
-        audit_run_id: currentAuditRunId,
-        table_name: context.tableName,
-        row_id: context.rowId,
-        field_name: field,
-        match_key: context.matchKey,
-        old_value: String(currentValue),
-        new_value: String(nextValue),
-        reason: "link_overwritten_from_audit",
-        source_page_url: context.sourcePageUrl ?? null,
-      }
-      recordQueuedChange(summary, change)
+if (
+  normalizeComparableUrl(currentValue) ===
+  normalizeComparableUrl(nextValue)
+) continue
+
+    // Safe automatic update: only fill an empty database field.
+    if (isBlank(currentValue)) {
+      patch[field] = nextValue
+      continue
     }
+
+    // Existing non-empty links are never silently replaced.
+    recordAmbiguousConflict(summary, {
+      tableName: context.tableName,
+      rowId: context.rowId,
+      fieldName: field,
+      matchKey: context.matchKey,
+      oldValue: currentValue,
+      newValue: nextValue,
+      sourcePageUrl: context.sourcePageUrl,
+    })
   }
 
   return patch
 }
+
 
 function recordAmbiguousConflict(summary, conflict) {
   summary.ambiguousConflicts += 1
@@ -326,13 +357,31 @@ function recordAmbiguousConflict(summary, conflict) {
   pushPreviewChange(summary, change)
 }
 
+
 async function flushChangeLogs(summary) {
-  if (dryRunMode || !currentAuditRunId || pendingChangeLogs.length === 0) return
-  const { error } = await supabase.from("audit_change_log").insert(pendingChangeLogs)
-  if (error) {
-    recordError(summary, "audit_change_log", error)
+  if (dryRunMode || !currentAuditRunId || pendingChangeLogs.length === 0) {
+    return
+  }
+
+  const batchSize = 250
+
+  for (let i = 0; i < pendingChangeLogs.length; i += batchSize) {
+    const batch = pendingChangeLogs.slice(i, i + batchSize)
+
+    const { error } = await supabase
+      .from("audit_change_log")
+      .insert(batch)
+
+    if (error) {
+      recordError(
+        summary,
+        `audit_change_log batch ${Math.floor(i / batchSize) + 1}`,
+        error
+      )
+    }
   }
 }
+
 
 function dedupeNonBlank(values) {
   return [...new Set(values.filter((value) => !isBlank(value)))]
@@ -491,16 +540,19 @@ async function reconcileMovies(auditMovies, liveDb, summary) {
       parentPayload.parent_movie_id = null
 
       if (!parentMovie) {
-        if (dryRunMode) {
-          summary.newMovies += 1
-          parentMovie = { id: `planned-movie-${entity.realTmdbId}`, ...parentPayload }
-        } else {
-          parentMovie = await insertRow("movies", parentPayload)
-          moviesByTmdb.set(parentMovie.tmdb_id, parentMovie)
-          liveDb.movies.push(parentMovie)
-          summary.newMovies += 1
-        }
-      } else {
+  if (dryRunMode) {
+    parentMovie = {
+      id: `planned-movie-${entity.realTmdbId}`,
+      ...parentPayload,
+    }
+  } else {
+    parentMovie = await insertRow("movies", parentPayload)
+  }
+
+  summary.newMovies += 1
+  moviesByTmdb.set(parentMovie.tmdb_id, parentMovie)
+  liveDb.movies.push(parentMovie)
+} else {
         const patch = {
           ...mergeMissingFields(parentMovie, parentPayload, [
           "overview", "poster_path", "backdrop_path", "release_date", "runtime",
@@ -530,9 +582,28 @@ async function reconcileMovies(auditMovies, liveDb, summary) {
       for (const part of entity.parts.filter((row) => (row.partNumber ?? 1) > 1)) {
         const partPayload = makeMoviePayload(entity, part)
         partPayload.parent_movie_id = parentMovie.id
-        const existingPart = liveDb.movies.find((movie) =>
-          movie.parent_movie_id === parentMovie.id && Number(movie.part_number || 1) === part.partNumber
-        ) || moviesByTmdb.get(part.importTmdbId) || null
+       let existingPart = liveDb.movies.find((movie) =>
+  movie.parent_movie_id === parentMovie.id &&
+  Number(movie.part_number || 1) === part.partNumber
+) || null
+
+if (!existingPart) {
+  let newPart
+
+  if (dryRunMode) {
+    newPart = {
+      id: `planned-part-${parentMovie.id}-${part.partNumber}`,
+      ...partPayload,
+    }
+  } else {
+    newPart = await insertRow("movies", partPayload)
+  }
+
+  liveDb.movies.push(newPart)
+  moviesByTmdb.set(newPart.tmdb_id, newPart)
+  summary.newMovieParts += 1
+  continue
+}
 
         if (!existingPart) {
           if (dryRunMode) {
@@ -582,24 +653,31 @@ async function reconcileTvShows(auditShows, liveDb, summary) {
     try {
       let show = showsByTmdb.get(entity.realTmdbId) || null
       const showPayload = makeTvShowPayload(entity)
-
       if (!show) {
         if (dryRunMode) {
+          show = {
+            id: `planned-show-${entity.realTmdbId}`,
+            ...showPayload,
+          }
           summary.newTvShows += 1
-          show = { id: `planned-show-${entity.realTmdbId}`, ...showPayload }
         } else {
           show = await insertRow("tv_shows", showPayload)
-          liveDb.tvShows.push(show)
-          showsByTmdb.set(show.tmdb_id, show)
           summary.newTvShows += 1
         }
+
+        liveDb.tvShows.push(show)
+        showsByTmdb.set(show.tmdb_id, show)
       } else {
-        const firstEpisodeSourcePageUrl = entity.seasons.flatMap((season) => season.episodes).find((episode) => episode.source_page_url)?.source_page_url ?? null
+        const firstEpisodeSourcePageUrl = entity.seasons
+          .flatMap((season) => season.episodes)
+          .find((episode) => episode.source_page_url)?.source_page_url ?? null
+
         const patch = {
           ...mergeMissingFields(show, showPayload, [
-          "overview", "poster_path", "backdrop_path", "first_air_date", "last_air_date",
-          "number_of_seasons", "number_of_episodes", "vote_average", "vote_count",
-          "genres", "trailer_url", "narrator", "status", "scheduled_release",
+            "overview", "poster_path", "backdrop_path", "first_air_date",
+            "last_air_date", "number_of_seasons", "number_of_episodes",
+            "vote_average", "vote_count", "genres", "trailer_url",
+            "narrator", "status", "scheduled_release",
           ]),
           ...mergeReplaceableLinkFields(show, showPayload, [
             "download_url",
@@ -610,33 +688,69 @@ async function reconcileTvShows(auditShows, liveDb, summary) {
             sourcePageUrl: firstEpisodeSourcePageUrl,
           }, summary),
         }
+
         if (Object.keys(patch).length > 0) {
           if (!dryRunMode) {
             show = await updateRow("tv_shows", show.id, patch)
           } else {
             show = { ...show, ...patch }
           }
+
           showsByTmdb.set(show.tmdb_id, show)
           summary.patchedTvShows += 1
         }
       }
 
-      for (const season of entity.seasons) {
-        let existingSeason = liveDb.seasons.find((row) =>
-          row.tv_show_id === show.id && Number(row.season_number) === season.season_number
-        ) || null
-        const seasonPayload = makeSeasonPayload(show.id, season)
 
-        if (!existingSeason) {
-          if (dryRunMode) {
-            summary.newSeasons += 1
-            existingSeason = { id: `planned-season-${show.id}-${season.season_number}`, ...seasonPayload }
-          } else {
-            existingSeason = await insertRow("seasons", seasonPayload)
-            liveDb.seasons.push(existingSeason)
-            summary.newSeasons += 1
-          }
-        } else {
+  for (const season of entity.seasons) {
+const seasonNumber = Number(season.season_number)
+const validSeasonNumber =
+  !isBlank(season.season_number) &&
+  Number.isInteger(seasonNumber) &&
+  seasonNumber >= 0
+
+  if (!validSeasonNumber) {
+    console.warn(
+      `Skipping season with unresolved number: ${entity.sectionTitle}`
+    )
+    summary.skippedRows += 1 + (season.episodes?.length ?? 0)
+    continue
+  }
+
+  let existingSeason = liveDb.seasons.find((row) =>
+    row.tv_show_id === show.id &&
+    Number(row.season_number) === seasonNumber
+  ) || null
+
+  const seasonTmdbId = Number(season.tmdb_id)
+  const validSeasonTmdbId =
+    Number.isInteger(seasonTmdbId) && seasonTmdbId > 0
+
+  if (!existingSeason && !validSeasonTmdbId) {
+    console.warn(
+      `Skipping new season without a valid TMDB ID: ${entity.sectionTitle}, Season ${seasonNumber}`
+    )
+    summary.skippedRows += 1 + (season.episodes?.length ?? 0)
+    continue
+  }
+
+  const seasonPayload = makeSeasonPayload(show.id, season)
+  seasonPayload.season_number = seasonNumber
+  seasonPayload.tmdb_id = validSeasonTmdbId ? seasonTmdbId : null
+
+  if (!existingSeason) {
+  if (dryRunMode) {
+    existingSeason = {
+      id: `planned-season-${show.id}-${season.season_number}`,
+      ...seasonPayload,
+    }
+  } else {
+    existingSeason = await insertRow("seasons", seasonPayload)
+  }
+
+  liveDb.seasons.push(existingSeason)
+  summary.newSeasons += 1
+} else {
           const seasonPatch = mergeMissingFields(existingSeason, seasonPayload, [
             "tmdb_id", "name", "overview", "poster_path", "air_date", "episode_count",
           ])
@@ -650,8 +764,16 @@ async function reconcileTvShows(auditShows, liveDb, summary) {
           }
         }
 
-        for (const candidateGroup of buildEpisodeCandidateGroups(season.episodes)) {
-          const representative = candidateGroup.rows[0]
+for (const candidateGroup of buildEpisodeCandidateGroups(season.episodes)) {
+  const rockyRows = candidateGroup.rows.filter((row) =>
+    /\brocky\b/i.test(String(row.source_title ?? ""))
+  )
+
+  const preferredRows = rockyRows.length > 0
+    ? rockyRows
+    : candidateGroup.rows
+
+  const representative = preferredRows[0]
           const episodeMatches = findEpisodeMatches(
             liveDb.episodes,
             show.id,
@@ -659,8 +781,8 @@ async function reconcileTvShows(auditShows, liveDb, summary) {
             representative.episode_number,
           )
           let existingEpisode = chooseBestEpisodeMatch(episodeMatches, existingSeason.id)
-          const uniqueEmbedUrls = dedupeNonBlank(candidateGroup.rows.map((row) => row.embed_url))
-          const uniqueDownloadUrls = dedupeNonBlank(candidateGroup.rows.map((row) => row.download_url))
+const uniqueEmbedUrls = dedupeNonBlank(preferredRows.map((row) => row.embed_url))
+const uniqueDownloadUrls = dedupeNonBlank(preferredRows.map((row) => row.download_url))
 
           if (uniqueEmbedUrls.length > 1 || uniqueDownloadUrls.length > 1) {
             const matchKey = `episode:${entity.realTmdbId}:season:${representative.season_number}:episode:${representative.episode_number}`
@@ -703,16 +825,56 @@ async function reconcileTvShows(auditShows, liveDb, summary) {
             && Number(row.episode_number) === episode.episode_number
           ) || null
 
-          if (!existingEpisode) {
-            if (dryRunMode) {
-              summary.newEpisodes += 1
-            } else {
-              const insertedEpisode = await insertRow("episodes", episodePayload)
-              liveDb.episodes.push(insertedEpisode)
-              summary.newEpisodes += 1
-            }
-            continue
-          }
+if (!existingEpisode) {
+  const episodeTmdbId = Number(episode.tmdb_id)
+  const validEpisodeTmdbId =
+    Number.isInteger(episodeTmdbId) && episodeTmdbId > 0
+
+  const episodeNumber = Number(episode.episode_number)
+const validEpisodeNumber =
+  !isBlank(episode.episode_number) &&
+  Number.isInteger(episodeNumber) &&
+  episodeNumber >= 0
+
+  const missingReasons = []
+
+  if (!validEpisodeTmdbId) {
+    missingReasons.push("missing/invalid TMDB episode ID")
+  }
+
+  if (!validEpisodeNumber) {
+    missingReasons.push("missing/invalid episode number")
+  }
+
+  if (isBlank(episode.embed_url)) {
+    missingReasons.push("missing embed URL")
+  }
+
+  if (missingReasons.length > 0) {
+    console.warn(
+      `Skipping incomplete new episode: ${entity.sectionTitle}, S${episode.season_number}E${episode.episode_number} | ${missingReasons.join(", ")}`
+    )
+    summary.skippedRows += 1
+    continue
+  }
+  episodePayload.tmdb_id = episodeTmdbId
+  episodePayload.episode_number = episodeNumber
+
+  let newEpisode
+
+  if (dryRunMode) {
+    newEpisode = {
+      id: `planned-episode-${show.id}-${episode.season_number}-${episode.episode_number}`,
+      ...episodePayload,
+    }
+  } else {
+    newEpisode = await insertRow("episodes", episodePayload)
+  }
+
+  liveDb.episodes.push(newEpisode)
+  summary.newEpisodes += 1
+  continue
+}
 
           const episodeMissingFields = ["tmdb_id", "name"]
           if (
@@ -770,6 +932,22 @@ function printSummary(summary) {
     for (const error of summary.errors) {
       console.log(`  * ${error}`)
     }
+  }
+    const conflicts = summary.recentChanges.filter(
+    (change) => change.reason === "ambiguous_link_conflict"
+  )
+
+  console.log("")
+  console.log(`Conflict preview (${conflicts.length} records):`)
+
+  for (const [index, change] of conflicts.entries()) {
+    console.log("")
+    console.log(
+      `[${index + 1}] ${change.table_name} | ${change.match_key} | ${change.field_name}`
+    )
+    console.log(`  Existing: ${String(change.old_value ?? "(blank)").slice(0, 250)}`)
+    console.log(`  Proposed: ${String(change.new_value ?? "(blank)").slice(0, 250)}`)
+    console.log(`  Source: ${change.source_page_url ?? "(unknown)"}`)
   }
 }
 

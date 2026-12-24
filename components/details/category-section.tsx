@@ -155,12 +155,11 @@ export function CategorySection<T>({
           className="flex space-x-4 overflow-x-auto overflow-y-hidden scrollbar-hide py-4 pl-4 -ml-4"
           onScroll={handleScroll}
           style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-            WebkitScrollbar: { display: "none" },
-            touchAction: "pan-x pinch-zoom",
-            scrollBehavior: "smooth",
-          }}
+  scrollbarWidth: "none",
+  msOverflowStyle: "none",
+  touchAction: "pan-x pinch-zoom",
+  scrollBehavior: "smooth",
+}}
         >
           {displayedItems.map((item, index) => (
             <div key={index}>

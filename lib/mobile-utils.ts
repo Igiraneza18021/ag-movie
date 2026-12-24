@@ -12,7 +12,7 @@ export function createMobileOptimizedIframe(src: string, title: string) {
   iframe.src = src;
   iframe.title = title;
   iframe.frameBorder = '0';
-  iframe.allowFullScreen = true;
+ iframe.allowFullscreen = true;
   iframe.loading = 'lazy';
   
   // Mobile-specific attributes

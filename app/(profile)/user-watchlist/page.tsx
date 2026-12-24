@@ -117,7 +117,7 @@ export default function WatchlistPage() {
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
           {filteredWatchlist.map((entry) => {
             const liveProgress = entry.live_progress
-            const isShowProgress = Boolean(liveProgress && "completed_episode_count" in liveProgress)
+            const isShowProgress = liveProgress && "completed_episode_count" in liveProgress
 
             return (
               <div key={entry.id} className="group relative">

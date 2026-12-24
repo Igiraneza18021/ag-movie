@@ -39,6 +39,37 @@ function isGoogleDriveEmbed(value: string) {
   }
 }
 
+function isVSEmbed(value: string) {
+  try {
+    const hostname = new URL(value).hostname.toLowerCase()
+
+    return hostname === "vsembed.com" ||
+      hostname.endsWith(".vsembed.com")
+  } catch {
+    return false
+  }
+}
+
+function isHGCloud(value: string) {
+  try {
+    const hostname = new URL(value).hostname.toLowerCase()
+    return hostname === "hgcloud.to" ||
+      hostname.endsWith(".hgcloud.to")
+  } catch {
+    return false
+  }
+}
+
+function isHGLink(value: string) {
+  try {
+    const hostname = new URL(value).hostname.toLowerCase()
+    return hostname === "hglink.to" ||
+      hostname.endsWith(".hglink.to")
+  } catch {
+    return false
+  }
+}
+
 declare global {
   interface Window {
     Playerjs?: new (config: Record<string, unknown>) => {
@@ -95,7 +126,29 @@ export function NativeHlsPlayer({
   const [error, setError] = useState("")
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [subscriptionResolved, setSubscriptionResolved] = useState(false)
-  const shouldEmbedGoogleDrive = isGoogleDriveEmbed(embedUrl)
+const shouldEmbedGoogleDrive = isGoogleDriveEmbed(embedUrl)
+
+const shouldEmbedVSEmbed = isVSEmbed(embedUrl)
+const shouldEmbedHGCloud = isHGCloud(embedUrl)
+const shouldEmbedHGLink = isHGLink(embedUrl)
+
+const shouldUseDirectEmbed =
+  shouldEmbedGoogleDrive ||
+  (
+    playlistItems.length === 0 &&
+    (
+      shouldEmbedVSEmbed ||
+      shouldEmbedHGCloud ||
+      shouldEmbedHGLink
+    )
+  )
+  console.log("[NativeHlsPlayer routing]", {
+  title,
+  embedUrl,
+  shouldEmbedHGLink,
+  shouldUseDirectEmbed,
+  playlistCount: playlistItems.length,
+})
   const supabase = createClient()
 
   useEffect(() => {
@@ -129,18 +182,15 @@ export function NativeHlsPlayer({
     initialSeekAppliedRef.current = false
   }, [playerScript])
 
-  useEffect(() => {
-    if (shouldEmbedGoogleDrive) {
-      playerRef.current?.api?.("stop")
-      playerRef.current = null
-      setState("idle")
-      setPlayerSource("")
-      setError("")
-    }
-  }, [shouldEmbedGoogleDrive])
-
-  useEffect(() => {
-    if (shouldEmbedGoogleDrive) return
+useEffect(() => {
+  if (shouldUseDirectEmbed) {
+    playerRef.current?.api?.("stop")
+    playerRef.current = null
+    setState("idle")
+    setPlayerSource("")
+    setError("")
+    return
+  }
 
     let cancelled = false
 
@@ -220,11 +270,18 @@ export function NativeHlsPlayer({
           setState("ready")
         }
       } catch (resolveError) {
-        if (!cancelled) {
-          setError(resolveError instanceof Error ? resolveError.message : "Unable to load stream.")
-          setState("error")
-        }
-      }
+  if (!cancelled) {
+    console.error("HLS resolution failed:", resolveError)
+
+    setError(
+      resolveError instanceof Error
+        ? resolveError.message
+        : "Unable to resolve this video."
+    )
+
+    setState("error")
+  }
+}
     }
 
     resolveHls()
@@ -232,7 +289,7 @@ export function NativeHlsPlayer({
     return () => {
       cancelled = true
     }
-  }, [embedUrl, playlistItems, shouldEmbedGoogleDrive])
+}, [embedUrl, playlistItems, shouldUseDirectEmbed])
 
   useEffect(() => {
     if (!scriptReady || !playerSource || !window.Playerjs) return
@@ -344,17 +401,18 @@ export function NativeHlsPlayer({
     }
   }, [autoPlay, initialTime, muted, onEnded, onPlayerEvent, onProgress, playerSource, playerId, poster, scriptReady, title])
 
-  if (shouldEmbedGoogleDrive) {
-    return (
-      <iframe
-        src={embedUrl}
-        className="absolute inset-0 h-full w-full bg-black"
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
-        title={title}
-      />
-    )
-  }
+if (shouldUseDirectEmbed) {
+  return (
+    <iframe
+      src={embedUrl}
+      className="absolute inset-0 h-full w-full bg-black"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      title={title}
+    />
+  )
+}
 
   if (!subscriptionResolved || state === "resolving" || state === "idle") {
     return (

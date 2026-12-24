@@ -70,7 +70,7 @@ export function ComingSoonGrid({ items }: ComingSoonGridProps) {
         const isMovie = item.type === "movie"
         const title = isMovie ? (item as Movie).title : (item as TVShow).name
         const releaseDate = isMovie ? (item as Movie).release_date : (item as TVShow).first_air_date
-        const timeUntilRelease = getTimeUntilRelease(item.scheduled_release)
+        const timeUntilRelease = getTimeUntilRelease(item.scheduled_release ?? null)
         const isNotifying = notifyItems.has(item.id)
 
         return (

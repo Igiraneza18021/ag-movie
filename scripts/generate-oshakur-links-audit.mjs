@@ -5,8 +5,9 @@ import { pathToFileURL } from "node:url"
 
 const SITEMAP_URL = "https://oshakurfilms.com/sitemap.xml"
 const DEFAULT_OUTPUT_FILE = process.env.OSHAKUR_AUDIT_FILE?.trim() || "oshakur-links-audit.md"
-const PAGE_FETCH_CONCURRENCY = 24
-const TMDB_CONCURRENCY = 6
+const PAGE_CACHE_FILE = "oshakur-page-cache.json"
+const PAGE_FETCH_CONCURRENCY = 8;
+const TMDB_CONCURRENCY = 4;
 const TMDB_BASE_URL = "https://api.themoviedb.org/3"
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p"
 const REQUEST_TIMEOUT_MS = 25000
@@ -123,7 +124,43 @@ const IGNORE_ENTRY_LABELS = new Set([
   "oshakur films",
 ])
 
-const anchorRe = /<a[^>]+href="([^"]+)"[^>]*>(.*?)<\/a>/gis
+
+function extractAnchors(html, baseUrl) {
+  const results = [];
+  const anchorRegex = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+
+  for (const match of html.matchAll(anchorRegex)) {
+    const attributes = match[1] ?? "";
+    const rawHref = attributes.match(
+      /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i
+    );
+
+    const href = rawHref?.[1] ?? rawHref?.[2] ?? rawHref?.[3];
+    if (!href) continue;
+
+    let absoluteUrl;
+
+    try {
+      absoluteUrl = new URL(decodeXml(href), baseUrl).toString();
+    } catch {
+      continue;
+    }
+
+    if (!/^https?:\/\//i.test(absoluteUrl)) continue;
+
+    const host = hostOf(absoluteUrl);
+    if (IGNORE_HOSTS.has(host)) continue;
+
+    results.push({
+      href: absoluteUrl,
+      host,
+      text: cleanText(match[2] ?? ""),
+    });
+  }
+
+  return results;
+}
+
 const liRe = /<li[^>]*>(.*?)<\/li>/gis
 const spanRe = /<span[^>]*>(.*?)<\/span>/gis
 const titleRe = /<title>(.*?)<\/title>/is
@@ -134,8 +171,13 @@ const tmdbCache = new Map()
 
 await loadEnvFile(".env")
 
-const TMDB_TOKEN = process.env.NEXT_PUBLIC_TMDB_TOKEN?.trim() || ""
-const TMDB_API_KEY = process.env.TMDB_API_KEY?.trim() || ""
+const TMDB_TOKEN =
+  process.env.TMDB_READ_ACCESS_TOKEN?.trim() ||
+  process.env.TMDB_TOKEN?.trim() ||
+  process.env.NEXT_PUBLIC_TMDB_TOKEN?.trim() ||
+  "";
+
+const TMDB_API_KEY = process.env.TMDB_API_KEY?.trim() || "";
 
 if (!TMDB_TOKEN && !TMDB_API_KEY) {
   throw new Error("Missing TMDB credentials. Expected NEXT_PUBLIC_TMDB_TOKEN or TMDB_API_KEY in .env.")
@@ -178,7 +220,10 @@ function tokenSetCompare(value) {
 }
 
 function escapeMd(value) {
-  return String(value ?? "").replace(/\|/g, "\\|")
+  return String(value ?? "")
+    .replace(/\r?\n/g, " ")
+    .replace(/\|/g, "\\|")
+    .replace(/`/g, "'");
 }
 
 function hostOf(url) {
@@ -201,33 +246,82 @@ function normalizeGoogleDriveFileUrl(url) {
   }
 }
 
+const PATH_EMBED_HOSTS = new Set([
+  "hgcloud.to",
+  "hglink.to",
+  "cybervynx.com",
+  "medixiru.com",
+  "dhcplay.com",
+  "vibuxer.com",
+  "hanerix.com",
+])
+
+const HOST_PRIORITY = {
+  "vsembed.com": 100,
+  "drive.google.com": 70,
+  "hanerix.com": 50,
+  "vibuxer.com": 50,
+  "medixiru.com": 50,
+  "hgcloud.to": 20,
+  "hglink.to": 20,
+}
+
+function getHostPriority(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "")
+    if (/\.m3u8(?:\?|$)/i.test(url)) return 120
+    return HOST_PRIORITY[host] ?? 40
+  } catch {
+    return 0
+  }
+}
+
+function pickBestLink(links) {
+  if (!Array.isArray(links) || links.length === 0) return null
+  return [...links].sort((a, b) => getHostPriority(b.url) - getHostPriority(a.url))[0]
+}
+
 function normalizeWatchUrl(url) {
   const googleDriveUrl = normalizeGoogleDriveFileUrl(url)
   if (googleDriveUrl) return googleDriveUrl
 
   try {
     const parsed = new URL(url)
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "")
     const segments = parsed.pathname.split("/").filter(Boolean)
-    if (segments.length === 2 && segments[0].toLowerCase() === "e" && segments[1]) {
-      parsed.pathname = `/e/${segments[1]}`
-      parsed.search = ""
-      parsed.hash = ""
-      return parsed.toString()
+
+    // Only rewrite /<id> -> /e/<id> for legacy HG Cloud-style hosts
+    if (PATH_EMBED_HOSTS.has(host)) {
+      if (segments.length === 2 && segments[0].toLowerCase() === "e" && segments[1]) {
+        parsed.pathname = `/e/${segments[1]}`
+        parsed.search = ""
+        parsed.hash = ""
+        return parsed.toString()
+      }
+      if (segments.length === 1 && /^[a-z0-9_-]{5,}$/i.test(segments[0])) {
+        parsed.pathname = `/e/${segments[0]}`
+        parsed.search = ""
+        parsed.hash = ""
+        return parsed.toString()
+      }
     }
-    if (segments.length !== 1 || !segments[0]) return url
-    const candidateId = segments[0]
-    if (!/^[a-z0-9_-]{6,}$/i.test(candidateId)) return url
-    parsed.pathname = `/e/${candidateId}`
-    parsed.search = ""
-    parsed.hash = ""
-    return parsed.toString()
+
+    // Keep vsembed.com and other direct hosts untouched
+    return url
   } catch {
     return url
   }
 }
 
 function normalizeDownloadUrl(url) {
-  return normalizeGoogleDriveFileUrl(url) ?? url
+  try {
+    const parsed = new URL(url)
+    if (parsed.hostname.toLowerCase() === "drive.google.com") {
+      const match = parsed.pathname.match(/^\/file\/d\/([^/]+)(?:\/.*)?$/i)
+      if (match) return `https://drive.google.com/uc?export=download&id=${match[1]}`
+    }
+  } catch {}
+  return url
 }
 
 function createNormalizedLink(url, label, type) {
@@ -339,19 +433,195 @@ function extractPartNumber(value) {
   return { A: 1, B: 2, C: 3 }[letterMatch[1].toUpperCase()] ?? null
 }
 
+
+
+
+function getEvidenceTexts(value) {
+  const raw = String(value ?? "").trim();
+  const texts = [];
+
+  try {
+    const url = new URL(raw);
+    const segments = url.pathname.split("/").filter(Boolean);
+
+    const decodedSegments = segments.map((segment) => {
+      let decoded = segment;
+
+      try {
+        decoded = decodeURIComponent(decoded);
+        decoded = decodeURIComponent(decoded);
+      } catch {
+        // Keep the successfully decoded value.
+      }
+
+      return decoded;
+    });
+
+    const isMediaFire = /(^|\.)mediafire\.com$/i.test(url.hostname);
+
+    // MediaFire URLs use /file/{file-id}/{filename}/file.
+    // The file ID is not evidence of a season or episode.
+    const ignoredIndexes = new Set();
+
+    if (isMediaFire) {
+      const fileIndex = segments.findIndex(
+        (segment) => segment.toLowerCase() === "file"
+      );
+
+      if (fileIndex !== -1 && fileIndex + 1 < segments.length) {
+        ignoredIndexes.add(fileIndex + 1);
+      }
+    }
+
+    const usableSegments = decodedSegments.filter(
+      (_, index) => !ignoredIndexes.has(index)
+    );
+
+    const filenames = usableSegments.filter((segment) =>
+      /\.[a-z0-9]{2,5}$/i.test(segment)
+    );
+
+    const remaining = usableSegments.filter(
+      (segment) => !filenames.includes(segment)
+    );
+
+    texts.push(...filenames, ...remaining);
+
+    // Do not reintroduce the MediaFire ID through the raw URL.
+    if (!isMediaFire) {
+      texts.push(raw);
+    }
+  } catch {
+    // The value may be a title or filename, not a URL.
+    texts.push(raw);
+  }
+
+  return [...new Set(texts)];
+}
+
+
+
 function extractSeasonGuess(value) {
-  const seasonMatch = value.match(/\bseason\s+0*(\d+)\b/i)
-  if (seasonMatch) return Number(seasonMatch[1])
-  const sMatch = value.match(/\bs0*(\d+)\b/i)
-  if (sMatch) return Number(sMatch[1])
-  return null
+  const patterns = [
+    /(?:^|[^a-z0-9])(?:season|series)[\s._-]*0*(\d+)(?=[^0-9]|$)/i,
+    /(?:^|[^a-z0-9])s0*(\d+)(?=[^0-9]|$)/i,
+  ];
+
+  for (const text of getEvidenceTexts(value)) {
+    for (const pattern of patterns) {
+      const match = text.match(pattern);
+
+      if (match) {
+        return Number(match[1]);
+      }
+    }
+  }
+
+  return null;
 }
 
 function extractEpisodeGuess(value) {
-  const match = value.match(/\bep(?:isode)?\s*0*(\d+)([a-z]+)?\b/i)
-  if (!match) return null
-  return { number: Number(match[1]), suffix: match[2] ? match[2].toUpperCase() : null }
+  const patterns = [
+    /(?:^|[^a-z0-9])s\d+[\s._-]*e(?:p)?[\s._-]*0*(\d+)(?:[_-]([a-z]))?(?=[^a-z0-9]|$)/i,
+    /(?:^|[^a-z0-9])episode[\s._-]*0*(\d+)(?:[_-]([a-z]))?(?=[^a-z0-9]|$)/i,
+    /(?:^|[^a-z0-9])ep[\s._-]*0*(\d+)(?:[_-]([a-z]))?(?=[^a-z0-9]|$)/i,
+    /(?:^|[^a-z0-9])e[\s._-]*0*(\d+)(?:[_-]([a-z]))?(?=[^a-z0-9]|$)/i,
+    /(?:^|[^a-z0-9])0*(\d+)[\s._-]*episode(?=[^a-z0-9]|$)/i,
+  ];
+
+  for (const text of getEvidenceTexts(value)) {
+    for (const pattern of patterns) {
+      const match = text.match(pattern);
+
+      if (match) {
+        return {
+          number: Number(match[1]),
+          suffix: match[2] ? match[2].toUpperCase() : null,
+        };
+      }
+    }
+  }
+
+  return null;
 }
+
+
+function resolveEpisodeGuess(entry, page) {
+  const candidates = [];
+
+  const labelGuess = extractEpisodeGuess(entry.label);
+
+  if (labelGuess) {
+    candidates.push({
+      source: `entry label "${entry.label}"`,
+      guess: labelGuess,
+    });
+  }
+
+  for (const link of entry.downloadLinks || []) {
+    const guess = extractEpisodeGuess(link.url);
+
+    if (guess) {
+      candidates.push({
+        source: `download filename "${link.url}"`,
+        guess,
+      });
+    }
+  }
+
+  if (candidates.length === 0) {
+    for (const [source, value] of [
+      ["page title", page.title],
+      ["page slug", page.slug],
+    ]) {
+      const guess = extractEpisodeGuess(value);
+
+      if (guess) {
+        candidates.push({ source, guess });
+      }
+    }
+  }
+
+  if (candidates.length === 0) {
+    return { guess: null, conflict: false, note: "" };
+  }
+
+  const numbers = [...new Set(
+    candidates.map(candidate => candidate.guess.number)
+  )];
+
+  const suffixes = [...new Set(
+    candidates
+      .map(candidate => candidate.guess.suffix)
+      .filter(Boolean)
+  )];
+
+  if (numbers.length > 1 || suffixes.length > 1) {
+    const evidence = candidates
+      .map(candidate => {
+        const suffix = candidate.guess.suffix || "";
+        return `${candidate.guess.number}${suffix} from ${candidate.source}`;
+      })
+      .join("; ");
+
+    return {
+      // Keep the explicit source label, but don't trust conflicting filenames.
+      guess: labelGuess,
+      conflict: true,
+      note: `Episode number conflict: ${evidence}. TMDB episode mapping withheld.`,
+    };
+  }
+
+  return {
+    guess: {
+      number: numbers[0],
+      suffix: suffixes[0] ?? null,
+    },
+    conflict: false,
+    note: "",
+  };
+}
+
 
 function guessTvShowName(title) {
   return stripNarratorSuffix(title)
@@ -397,70 +667,132 @@ function chooseEntryLabel(spans, index, fallbackTitle) {
   return `Entry ${index}`
 }
 
-function parsePage(html, url) {
-  const title = cleanText(html.match(titleRe)?.[1] ?? slugFromUrl(url)).replace(/\s+\|\s+OSHAkur Films$/i, "").trim()
-  const anchors = []
 
-  for (const match of html.matchAll(anchorRe)) {
-    const href = match[1]
-    if (!urlRe.test(href)) continue
-    const host = hostOf(href)
-    if (IGNORE_HOSTS.has(host)) continue
-    anchors.push({ href, host, text: cleanText(match[2]) })
-  }
+function parsePage(html, url) {
+  const title = cleanText(
+    html.match(titleRe)?.[1] ?? slugFromUrl(url)
+  )
+    .replace(/\s+\|\s+OSHAkur Films$/i, "")
+    .trim();
+
+  const anchors = extractAnchors(html, url);
 
   const pageWatchLinks = dedupeBy(
-    anchors.filter((anchor) => isWatchLabel(anchor.text)).map((anchor) => createNormalizedLink(anchor.href, anchor.text || "Watch", "watch")),
-    (item) => `${item.label}|${item.url}`,
-  )
+    anchors
+      .filter((anchor) => isWatchLabel(anchor.text))
+      .map((anchor) =>
+        createNormalizedLink(anchor.href, anchor.text || "Watch", "watch")
+      ),
+    (item) => `${item.label}|${item.url}`
+  );
 
   const pageDownloadLinks = dedupeBy(
-    anchors.filter((anchor) => isDownloadLabel(anchor.text)).map((anchor) => createNormalizedLink(anchor.href, anchor.text || "Download", "download")),
-    (item) => `${item.label}|${item.url}`,
-  )
+    anchors
+      .filter((anchor) => isDownloadLabel(anchor.text))
+      .map((anchor) =>
+        createNormalizedLink(
+          anchor.href,
+          anchor.text || "Download",
+          "download"
+        )
+      ),
+    (item) => `${item.label}|${item.url}`
+  );
 
-  const entries = []
-  let entryIndex = 1
+  const entries = [];
+  let entryIndex = 1;
+
   for (const liMatch of html.matchAll(liRe)) {
-    const liHtml = liMatch[1]
-    const liAnchors = []
-    for (const match of liHtml.matchAll(anchorRe)) {
-      const href = match[1]
-      if (!urlRe.test(href)) continue
-      const host = hostOf(href)
-      if (IGNORE_HOSTS.has(host)) continue
-      liAnchors.push({ href, host, text: cleanText(match[2]) })
-    }
-    const watchLinks = liAnchors.filter((anchor) => isWatchLabel(anchor.text))
-    const downloadLinks = liAnchors.filter((anchor) => isDownloadLabel(anchor.text))
-    if (watchLinks.length === 0 && downloadLinks.length === 0) continue
+    const liHtml = liMatch[1] ?? "";
+    const liAnchors = extractAnchors(liHtml, url);
 
-    const spans = [...liHtml.matchAll(spanRe)].map((match) => cleanText(match[1]))
-    const label = chooseEntryLabel(spans, entryIndex, title)
+    const watchLinks = liAnchors.filter((anchor) =>
+      isWatchLabel(anchor.text)
+    );
+
+    const downloadLinks = liAnchors.filter((anchor) =>
+      isDownloadLabel(anchor.text)
+    );
+
+    if (watchLinks.length === 0 && downloadLinks.length === 0) {
+      continue;
+    }
+
+    const spans = [...liHtml.matchAll(spanRe)].map((match) =>
+      cleanText(match[1] ?? "")
+    );
+
+    const label = chooseEntryLabel(spans, entryIndex, title);
+
     entries.push({
       label,
-      watchLinks: dedupeBy(watchLinks.map((anchor) => createNormalizedLink(anchor.href, anchor.text || "Watch", "watch")), (item) => item.url),
-      downloadLinks: dedupeBy(downloadLinks.map((anchor) => createNormalizedLink(anchor.href, anchor.text || "Download", "download")), (item) => item.url),
-    })
-    entryIndex += 1
+      watchLinks: dedupeBy(
+        watchLinks.map((anchor) =>
+          createNormalizedLink(anchor.href, anchor.text || "Watch", "watch")
+        ),
+        (item) => item.url
+      ),
+      downloadLinks: dedupeBy(
+        downloadLinks.map((anchor) =>
+          createNormalizedLink(
+            anchor.href,
+            anchor.text || "Download",
+            "download"
+          )
+        ),
+        (item) => item.url
+      ),
+    });
+
+    entryIndex += 1;
   }
 
-  if (entries.length === 0 && (pageWatchLinks.length > 0 || pageDownloadLinks.length > 0)) {
+  if (
+    entries.length === 0 &&
+    (pageWatchLinks.length > 0 || pageDownloadLinks.length > 0)
+  ) {
     entries.push({
       label: "Primary",
-      watchLinks: pageWatchLinks.map((item) => ({ url: item.url, host: item.host })),
-      downloadLinks: pageDownloadLinks.map((item) => ({ url: item.url, host: item.host })),
-    })
+      watchLinks: pageWatchLinks,
+      downloadLinks: pageDownloadLinks,
+    });
   }
 
-  return { title, entries, pageWatchLinks, pageDownloadLinks }
+  return {
+    title,
+    entries,
+    pageWatchLinks,
+    pageDownloadLinks,
+  };
 }
 
+
 function classifyContent(title, slug, entries) {
-  if (/part[-\s]*\d+/i.test(title) || /part-\d+/i.test(slug)) return "movie_part"
-  if (entries.some((entry) => /^episode\s+\d+/i.test(entry.label))) return "episode_batch"
-  if (/\b(season\s+\d+|s\d+|ep(?:isode)?\s*\d+)/i.test(title) || /\b(s\d+|ep\d+)\b/i.test(slug)) return "episode_batch"
-  return "movie"
+  if (
+    /part[-\s]*\d+/i.test(title) ||
+    /part[-\s]*\d+/i.test(slug)
+  ) {
+    return "movie_part";
+  }
+
+  const hasEpisodeEntry = (entries || []).some((entry) =>
+    extractEpisodeGuess(entry.label)
+  );
+
+  if (hasEpisodeEntry) {
+    return "episode_batch";
+  }
+
+  if (
+    extractSeasonGuess(title) !== null ||
+    extractSeasonGuess(slug) !== null ||
+    extractEpisodeGuess(title) !== null ||
+    extractEpisodeGuess(slug) !== null
+  ) {
+    return "episode_batch";
+  }
+
+  return "movie";
 }
 
 function posterUrl(path, size = "w500") {
@@ -637,25 +969,55 @@ function scoreCandidate(query, candidate, mediaType) {
   return { score, status, notes: notes.join(" ") || "No strong lexical match; chose best available search result." }
 }
 
+
 async function findTmdbMatch(mediaType, query) {
-  const search = await tmdbRequest(`/search/${mediaType}`, { query, language: "en-US", page: 1 })
-  const results = search.results || []
+  const search = await tmdbRequest(`/search/${mediaType}`, {
+    query,
+    language: "en-US",
+    page: 1,
+  });
+
+  const results = search.results || [];
+
   if (results.length === 0) {
-    return { match: null, matchStatus: "needs_review", matchNotes: "No TMDB search results found." }
+    return {
+      match: null,
+      matchStatus: "needs_review",
+      matchNotes: "No TMDB search results found.",
+    };
   }
 
   const scored = results.map((candidate) => ({
     candidate,
     ...scoreCandidate(query, candidate, mediaType),
-  }))
-  scored.sort((a, b) => b.score - a.score)
-  const best = scored[0]
+  }));
+
+  scored.sort((a, b) => b.score - a.score);
+
+  const best = scored[0];
+
+  // Only accept exact or original-title matches automatically.
+  // Other candidates remain available for manual review.
+  if (
+    best.score < 95 ||
+    !["exact", "alias"].includes(best.status)
+  ) {
+    return {
+      match: null,
+      matchStatus: "needs_review",
+      matchNotes: `Possible TMDB match rejected for manual review. Best candidate: ${
+        best.candidate.title || best.candidate.name || "Unknown"
+      }. Score: ${best.score.toFixed(1)}. ${best.notes}`,
+    };
+  }
+
   return {
     match: best.candidate,
     matchStatus: best.status,
     matchNotes: best.notes,
-  }
+  };
 }
+
 
 async function fetchTrailerUrl(mediaType, tmdbId) {
   const videos = await tmdbRequest(`/${mediaType}/${tmdbId}/videos`, { language: "en-US" })
@@ -727,52 +1089,260 @@ async function enrichTv(showName) {
 }
 
 async function fetchSeasonDetails(tvId, seasonNumber) {
-  if (!tvId || !seasonNumber) return null
+  if (!tvId || seasonNumber == null) return null;
+
   try {
-    return await tmdbRequest(`/tv/${tvId}/season/${seasonNumber}`, { language: "en-US" })
+    return await tmdbRequest(
+      `/tv/${tvId}/season/${seasonNumber}`,
+      { language: "en-US" }
+    );
+  } catch (error) {
+    console.warn(
+      `Could not fetch TMDB season ${seasonNumber} for show ${tvId}: ${error.message}`
+    );
+    return null;
+  }
+}
+
+function normalizeEpisodeTitle(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/&amp;/g, "&")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getSourceEpisodeTitles(pages) {
+  const titles = new Set();
+
+  for (const page of pages) {
+    for (const entry of page.entries || []) {
+      const raw = String(entry.label ?? "").trim();
+
+      // These describe link types, not episode titles.
+      if (/^(primary|alternate|backup|download|watch)$/i.test(raw)) {
+        continue;
+      }
+
+      const title = raw
+        .replace(
+          /^(?:episode|ep\.?)\s*0*\d+[a-z]?\s*[:.)-]?\s*/i,
+          ""
+        )
+        .trim();
+
+      if (
+        title.length >= 5 &&
+        !/^(episode|ep|part|season)\s*\d*$/i.test(title)
+      ) {
+        titles.add(normalizeEpisodeTitle(title));
+      }
+    }
+  }
+
+  return titles;
+}
+
+function resolveSeasonFromEpisodeTitles(
+  pages,
+  seasonDetailsMap
+) {
+  const sourceTitles = getSourceEpisodeTitles(pages);
+
+  if (sourceTitles.size === 0) {
+    return {
+      seasonNumber: null,
+      note: "No usable source episode titles for automatic season matching.",
+    };
+  }
+
+  const scores = [];
+
+  for (const [seasonNumber, seasonDetails] of seasonDetailsMap) {
+    const tmdbTitles = new Set(
+      (seasonDetails?.episodes || [])
+        .map((episode) => normalizeEpisodeTitle(episode.name))
+        .filter(Boolean)
+    );
+
+    const matches = [...sourceTitles].filter((title) =>
+      tmdbTitles.has(title)
+    );
+
+    scores.push({
+      seasonNumber,
+      matches: matches.length,
+    });
+  }
+
+  scores.sort((a, b) => b.matches - a.matches);
+
+  if (!scores.length || scores[0].matches === 0) {
+    return {
+      seasonNumber: null,
+      note: "No source episode titles matched TMDB season metadata.",
+    };
+  }
+
+  const best = scores[0];
+  const second = scores[1];
+
+  if (second && second.matches === best.matches) {
+    return {
+      seasonNumber: null,
+      note: "Multiple TMDB seasons have equally strong episode-title matches.",
+    };
+  }
+
+  return {
+    seasonNumber: best.seasonNumber,
+    note: `Automatically matched ${best.matches} source episode title(s) against TMDB season metadata.`,
+  };
+}
+
+function decodeXml(value) {
+  return String(value ?? "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function isAllowedSourceUrl(value) {
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "oshakurfilms.com" ||
+        url.hostname === "www.oshakurfilms.com")
+    );
   } catch {
-    return null
+    return false;
   }
 }
 
 async function fetchSitemapUrls() {
-  const xml = await fetchText(SITEMAP_URL, { timeoutMs: SITEMAP_TIMEOUT_MS })
-  return dedupeBy(
-    [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]).filter((url) => url.includes("/watch/")),
-    (url) => url,
-  )
+  const visited = new Set();
+  const foundPages = new Set();
+
+  async function readSitemap(sitemapUrl, depth = 0) {
+    if (depth > 5 || visited.has(sitemapUrl)) return;
+    if (!isAllowedSourceUrl(sitemapUrl)) return;
+
+    visited.add(sitemapUrl);
+
+    const xml = await fetchText(sitemapUrl, {
+      timeoutMs: SITEMAP_TIMEOUT_MS,
+    });
+
+    const locations = [...xml.matchAll(/<loc\b[^>]*>([\s\S]*?)<\/loc>/gi)]
+      .map((match) => decodeXml(match[1].trim()))
+      .filter(Boolean);
+
+    const isSitemapIndex = /<sitemapindex\b/i.test(xml);
+
+    if (isSitemapIndex) {
+      console.log(`Sitemap index found: ${sitemapUrl}`);
+
+      for (const childUrl of locations) {
+        if (!isAllowedSourceUrl(childUrl)) continue;
+        await readSitemap(childUrl, depth + 1);
+      }
+
+      return;
+    }
+
+    for (const pageUrl of locations) {
+      if (!isAllowedSourceUrl(pageUrl)) continue;
+
+      try {
+        const parsed = new URL(pageUrl);
+        if (parsed.pathname.includes("/watch/")) {
+          foundPages.add(parsed.toString());
+        }
+      } catch {
+        // Ignore malformed sitemap entries.
+      }
+    }
+  }
+
+  await readSitemap(SITEMAP_URL);
+
+  return [...foundPages];
 }
 
 async function fetchText(url, options = {}) {
   const response = await fetchWithRetry(url, {
-    headers: { "User-Agent": "Mozilla/5.0 AG Movies audit generator" },
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (compatible; AGMoviesCatalog/2.0; +https://www.oshakurfilms.com/)",
+      Accept: "text/html,application/xml,text/xml,*/*",
+    },
     timeoutMs: options.timeoutMs,
-  })
-  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status}`)
-  return response.text()
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: HTTP ${response.status}`);
+  }
+
+  return response.text();
 }
 
 async function fetchWithRetry(url, options = {}) {
-  let lastError = null
-  const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS
-  const { timeoutMs: _timeoutMs, ...fetchOptions } = options
+  let lastError = null;
+
+  const timeoutMs = options.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  const { timeoutMs: _timeoutMs, ...fetchOptions } = options;
+
   for (let attempt = 1; attempt <= MAX_FETCH_RETRIES; attempt += 1) {
     try {
-      return await fetch(url, {
+      const response = await fetch(url, {
         ...fetchOptions,
         signal: AbortSignal.timeout(timeoutMs),
-      })
-    } catch (error) {
-      lastError = error
-      if (error?.name === "TimeoutError") {
-        console.warn(`Timeout fetching ${url} on attempt ${attempt}/${MAX_FETCH_RETRIES} after ${timeoutMs}ms.`)
+      });
+
+      const shouldRetry =
+        response.status === 429 ||
+        response.status === 408 ||
+        response.status >= 500;
+
+      if (!shouldRetry || attempt === MAX_FETCH_RETRIES) {
+        return response;
       }
-      if (attempt === MAX_FETCH_RETRIES) break
-      await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
+
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delayMs =
+        Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 30000)
+          : Math.min(1000 * 2 ** (attempt - 1), 15000);
+
+      console.warn(
+        `HTTP ${response.status} for ${url}. Retrying in ${delayMs}ms (${attempt}/${MAX_FETCH_RETRIES}).`
+      );
+
+      try {
+        await response.body?.cancel();
+      } catch {}
+
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    } catch (error) {
+      lastError = error;
+
+      console.warn(
+        `Fetch failed for ${url} (${attempt}/${MAX_FETCH_RETRIES}): ${error.message}`
+      );
+
+      if (attempt === MAX_FETCH_RETRIES) break;
+
+      const delayMs = Math.min(1000 * 2 ** (attempt - 1), 15000);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
-  throw lastError
+
+  throw lastError ?? new Error(`Unable to fetch ${url}`);
 }
+
 
 async function mapWithConcurrency(items, limit, mapper) {
   const results = new Array(items.length)
@@ -791,48 +1361,118 @@ async function mapWithConcurrency(items, limit, mapper) {
   return results
 }
 
+
 async function loadParsedPagesFromSitemap() {
   const urls = await fetchSitemapUrls()
   console.log(`Fetched sitemap with ${urls.length} /watch/ URLs.`)
-  let processed = 0
 
-  const results = await mapWithConcurrency(urls, PAGE_FETCH_CONCURRENCY, async (url) => {
-    try {
-      const html = await fetchText(url)
-      const parsed = parsePage(html, url)
-      const slug = slugFromUrl(url)
-      return {
-        page: {
+  // Load previously parsed pages.
+  let pageCache = new Map()
+
+  try {
+    const saved = JSON.parse(await readFile(PAGE_CACHE_FILE, "utf8"))
+
+    if (saved.version === 1 && Array.isArray(saved.pages)) {
+      for (const page of saved.pages) {
+        if (page?.url && Array.isArray(page.entries)) {
+          pageCache.set(page.url, page)
+        }
+      }
+    }
+
+    console.log(`Loaded ${pageCache.size} pages from cache.`)
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      console.warn(`Could not read page cache: ${error.message}`)
+    }
+  }
+
+  // Only fetch URLs that are not already cached.
+  const uncachedUrls = urls.filter((url) => !pageCache.has(url))
+
+  console.log(
+    `Pages already cached: ${urls.length - uncachedUrls.length}. ` +
+    `Pages requiring fetch: ${uncachedUrls.length}.`
+  )
+
+  let processed = 0
+  let cacheWriteQueue = Promise.resolve()
+
+  const results = await mapWithConcurrency(
+    uncachedUrls,
+    PAGE_FETCH_CONCURRENCY,
+    async (url) => {
+      try {
+        const html = await fetchText(url)
+        const parsed = parsePage(html, url)
+        const slug = slugFromUrl(url)
+
+        const page = {
           ...parsed,
           url,
           slug,
           contentType: classifyContent(parsed.title, slug, parsed.entries),
           narratorGuess: guessNarrator(parsed.title),
-        },
-        failure: null,
-      }
-    } catch (error) {
-      return {
-        page: null,
-        failure: {
-          url,
-          error: error?.message ?? String(error),
-        },
-      }
-    } finally {
-      processed += 1
-      if (processed % PAGE_PROGRESS_INTERVAL === 0 || processed === urls.length) {
-        console.log(`Fetched and parsed ${processed}/${urls.length} live watch pages.`)
+        }
+
+        pageCache.set(url, page)
+
+        // Persist each successful page, so interrupted runs retain progress.
+        cacheWriteQueue = cacheWriteQueue
+          .then(() =>
+            writeFile(
+              PAGE_CACHE_FILE,
+              JSON.stringify({
+                version: 1,
+                pages: Array.from(pageCache.values()),
+              }, null, 2),
+              "utf8"
+            )
+          )
+          .catch((error) => {
+            console.warn(`Could not save page cache: ${error.message}`)
+          })
+
+        return { failure: null }
+      } catch (error) {
+        return {
+          failure: {
+            url,
+            error: error?.message ?? String(error),
+          },
+        }
+      } finally {
+        processed += 1
+
+        if (
+          processed % PAGE_PROGRESS_INTERVAL === 0 ||
+          processed === uncachedUrls.length
+        ) {
+          console.log(
+            `Fetched and parsed ${processed}/${uncachedUrls.length} uncached pages.`
+          )
+        }
       }
     }
-  })
+  )
+
+  await cacheWriteQueue
+
+  const currentUrlSet = new Set(urls)
 
   return {
-    pages: results.map((result) => result.page).filter(Boolean),
-    failures: results.map((result) => result.failure).filter(Boolean),
+    pages: urls
+      .filter((url) => currentUrlSet.has(url) && pageCache.has(url))
+      .map((url) => pageCache.get(url)),
+
+    failures: results
+      .map((result) => result.failure)
+      .filter(Boolean),
+
     totalUrls: urls.length,
   }
 }
+
 
 function buildMovieGroups(pages) {
   const groups = new Map()
@@ -852,7 +1492,7 @@ function buildMovieGroups(pages) {
       ...page,
       partNumber,
       narratorGuess: guessNarrator(page.title),
-      primaryWatch: page.entries[0]?.watchLinks?.[0] ?? null,
+      primaryWatch: pickBestLink(page.pageWatchLinks.length ? page.pageWatchLinks : page.entries[0]?.watchLinks),
       primaryDownload: page.entries[0]?.downloadLinks?.[0] ?? null,
     })
     if (extractPartNumber(page.title) != null || page.contentType === "movie_part") {
@@ -862,12 +1502,122 @@ function buildMovieGroups(pages) {
   return [...groups.values()]
 }
 
+
+
 function inferSeasonFromContext(page, tmdbDetails) {
-  const explicit = extractSeasonGuess(page.title) ?? extractSeasonGuess(page.slug)
-  if (explicit) return { seasonNumber: explicit, note: "Explicit season found in source title/slug." }
-  if (tmdbDetails?.number_of_seasons === 1) return { seasonNumber: 1, note: "Inferred season 1 because TMDB show has exactly one season." }
-  return { seasonNumber: null, note: "Season not explicit in source and could not be inferred safely." }
+  const pageEvidence = [];
+  const labelEvidence = [];
+  const filenameEvidence = [];
+
+  // Highest priority: the actual source page title and slug.
+  for (const [source, value] of [
+    ["source title", page.title],
+    ["source slug", page.slug],
+  ]) {
+    const season = extractSeasonGuess(value);
+
+    if (season !== null) {
+      pageEvidence.push({ source, season });
+    }
+  }
+
+  // Second priority: explicit season information in entry labels.
+  for (const entry of page.entries || []) {
+    const labelSeason = extractSeasonGuess(entry.label);
+
+    if (labelSeason !== null) {
+      labelEvidence.push({
+        source: `entry label "${entry.label}"`,
+        season: labelSeason,
+      });
+    }
+
+    // Lowest priority: download filename evidence.
+    for (const link of entry.downloadLinks || []) {
+      const filenameSeason = extractSeasonGuess(link.url);
+
+      if (filenameSeason !== null) {
+        filenameEvidence.push({
+          source: `download filename "${link.url}"`,
+          season: filenameSeason,
+        });
+      }
+    }
+  }
+
+  const evidenceGroups = [
+    {
+      name: "source page metadata",
+      items: pageEvidence,
+    },
+    {
+      name: "entry labels",
+      items: labelEvidence,
+    },
+    {
+      name: "download filenames",
+      items: filenameEvidence,
+    },
+  ];
+
+  // Use the highest-priority evidence group that contains a season.
+  const selectedGroup = evidenceGroups.find(
+    (group) => group.items.length > 0
+  );
+
+  if (!selectedGroup) {
+    if (tmdbDetails?.number_of_seasons === 1) {
+      return {
+        seasonNumber: 1,
+        note: "Inferred season 1 because TMDB show has exactly one season.",
+      };
+    }
+
+    return {
+      seasonNumber: null,
+      note: "Season not explicit in source and could not be inferred safely.",
+    };
+  }
+
+  const selectedSeasons = [
+    ...new Set(selectedGroup.items.map((item) => item.season)),
+  ];
+
+  if (selectedSeasons.length > 1) {
+    const details = selectedGroup.items
+      .map((item) => `Season ${item.season} from ${item.source}`)
+      .join("; ");
+
+    return {
+      seasonNumber: null,
+      note: `Conflicting ${selectedGroup.name}: ${details}.`,
+    };
+  }
+
+  const seasonNumber = selectedSeasons[0];
+
+  // Keep lower-priority disagreements visible without letting them
+  // override a consistent source page season.
+  const lowerPriorityEvidence = evidenceGroups
+    .filter((group) => group !== selectedGroup)
+    .flatMap((group) => group.items);
+
+  const conflicts = lowerPriorityEvidence.filter(
+    (item) => item.season !== seasonNumber
+  );
+
+  const conflictNote = conflicts.length
+    ? ` Lower-priority conflicting evidence: ${conflicts
+        .map((item) => `Season ${item.season} from ${item.source}`)
+        .join("; ")}.`
+    : "";
+
+  return {
+    seasonNumber,
+    note: `Season ${seasonNumber} identified from ${selectedGroup.name}.${conflictNote}`,
+  };
 }
+
 
 function buildTvGroups(pages) {
   const initial = new Map()
@@ -1015,35 +1765,110 @@ async function formatTvGroupSection(group, availabilityTrackers) {
   }
   const showAvailability = computeAvailabilityMap(showFieldMap)
   recordAvailability(availabilityTrackers.tvShows, showFieldMap)
+const seasonBuckets = new Map();
 
-  const seasonBuckets = new Map()
-  for (const page of group.pages) {
-    const inferredSeason = inferSeasonFromContext(page, details)
-    const seasonKey = inferredSeason.seasonNumber == null ? "unresolved" : String(inferredSeason.seasonNumber)
-    if (!seasonBuckets.has(seasonKey)) {
-      seasonBuckets.set(seasonKey, {
-        seasonNumber: inferredSeason.seasonNumber,
-        inferenceNotes: new Set(),
-        pages: [],
-      })
-    }
-    const bucket = seasonBuckets.get(seasonKey)
-    bucket.inferenceNotes.add(inferredSeason.note)
-    bucket.pages.push(page)
+function addSeasonPage(seasonNumber, page, note) {
+  const seasonKey =
+    seasonNumber == null ? "unresolved" : String(seasonNumber);
+
+  if (!seasonBuckets.has(seasonKey)) {
+    seasonBuckets.set(seasonKey, {
+      seasonNumber,
+      inferenceNotes: new Set(),
+      pages: [],
+    });
   }
 
-  const seasonEntries = [...seasonBuckets.values()].sort((a, b) => {
-    if (a.seasonNumber == null) return 1
-    if (b.seasonNumber == null) return -1
-    return a.seasonNumber - b.seasonNumber
-  })
+  const bucket = seasonBuckets.get(seasonKey);
 
-  const seasonDetailsMap = new Map()
-  await Promise.all(seasonEntries.map(async (seasonEntry) => {
-    if (details?.id && seasonEntry.seasonNumber != null) {
-      seasonDetailsMap.set(seasonEntry.seasonNumber, await fetchSeasonDetails(details.id, seasonEntry.seasonNumber))
+  bucket.inferenceNotes.add(note);
+  bucket.pages.push(page);
+}
+
+
+const unresolvedPages = [];
+
+const validTmdbSeasonNumbers = new Set(
+  (details?.seasons || [])
+    .map((season) => season.season_number)
+    .filter(Number.isInteger)
+);
+
+for (const page of group.pages) {
+  const inferred = inferSeasonFromContext(page, details);
+
+  if (
+    inferred.seasonNumber != null &&
+    validTmdbSeasonNumbers.has(inferred.seasonNumber)
+  ) {
+    addSeasonPage(
+      inferred.seasonNumber,
+      page,
+      inferred.note
+    );
+  } else {
+    unresolvedPages.push({
+      page,
+      initialNote:
+        inferred.seasonNumber != null
+          ? `Source indicated Season ${inferred.seasonNumber}, but TMDB does not list that season.`
+          : inferred.note,
+    });
+  }
+}
+
+// Fetch only seasons confirmed by TMDB.
+const seasonDetailsMap = new Map();
+
+await Promise.all(
+  [...validTmdbSeasonNumbers].map(async (seasonNumber) => {
+    const seasonDetails = await fetchSeasonDetails(
+      details.id,
+      seasonNumber
+    );
+
+    if (seasonDetails) {
+      seasonDetailsMap.set(seasonNumber, seasonDetails);
     }
-  }))
+  })
+);
+
+// Attempt title-based resolution for unresolved pages.
+for (const unresolved of unresolvedPages) {
+  const { page, initialNote } = unresolved;
+
+  if (seasonDetailsMap.size === 0) {
+    addSeasonPage(
+      null,
+      page,
+      `${initialNote} TMDB season metadata was unavailable.`
+    );
+    continue;
+  }
+
+  const resolution = resolveSeasonFromEpisodeTitles(
+    [page],
+    seasonDetailsMap
+  );
+
+  const note = resolution.seasonNumber != null
+    ? `${initialNote} ${resolution.note}`
+    : `${initialNote} ${resolution.note}`;
+
+  addSeasonPage(
+    resolution.seasonNumber,
+    page,
+    note
+  );
+}
+
+
+const seasonEntries = [...seasonBuckets.values()].sort((a, b) => {
+  if (a.seasonNumber == null) return 1;
+  if (b.seasonNumber == null) return -1;
+
+  return a.seasonNumber - b.seasonNumber;
+});
 
   const lines = []
   lines.push(`## ${canonicalName}`)
@@ -1130,15 +1955,23 @@ async function formatTvGroupSection(group, availabilityTrackers) {
     for (const page of seasonEntry.pages) {
       const narratorGuess = guessNarrator(page.title)
       for (const entry of page.entries) {
-        const guess = extractEpisodeGuess(entry.label) ?? extractEpisodeGuess(page.title) ?? extractEpisodeGuess(page.slug)
+        const episodeResolution = resolveEpisodeGuess(entry, page)
+        const guess = episodeResolution.guess
         const episodeNumber = guess?.number ?? "LOOKUP_REQUIRED"
         const episodeSuffix = guess?.suffix ?? ""
-        const episodeData = typeof episodeNumber === "number" ? tmdbEpisodeMap.get(episodeNumber) : null
-        const rowKey = `${page.url}|${entry.label}|${episodeNumber}|${entry.watchLinks[0]?.url ?? ""}`
+        const episodeData =
+        !episodeResolution.conflict && !episodeSuffix && typeof episodeNumber === "number"
+    ? tmdbEpisodeMap.get(episodeNumber)
+    : null
+        const bestWatch = pickBestLink(entry.watchLinks)
+        const rowKey = `${page.url}|${entry.label}|${episodeNumber}|${bestWatch?.url ?? ""}`
+
         if (usedKeys.has(rowKey)) continue
         usedKeys.add(rowKey)
-        if (!episodeData?.id) continue
         const notes = []
+        if (episodeResolution.note) {
+  notes.push(episodeResolution.note)
+           }
         if (episodeSuffix) notes.push("Suffix present; verify whether source split maps to one TMDB episode.")
         if (narratorGuess) notes.push(`Narrator guess: ${narratorGuess}.`)
         const episodeFieldMap = {
@@ -1154,8 +1987,8 @@ async function formatTvGroupSection(group, availabilityTrackers) {
           canonicalEpisodeName: episodeData?.name ?? entry.label,
           sourceTitle: page.title,
           sourcePageUrl: page.url,
-          embedUrl: entry.watchLinks[0]?.url ?? "MISSING",
-          watchHost: entry.watchLinks[0]?.host ?? "MISSING",
+          embedUrl: bestWatch?.url ?? "MISSING",
+          watchHost: bestWatch?.host ?? "MISSING",
           downloadUrl: entry.downloadLinks[0]?.url ?? "NO_DOWNLOAD_LINK_FOUND",
           downloadHost: entry.downloadLinks[0]?.host ?? "NO_DOWNLOAD_LINK_FOUND",
           notes: notes.join(" "),
@@ -1163,9 +1996,9 @@ async function formatTvGroupSection(group, availabilityTrackers) {
       }
     }
 
-    if (!seasonDetails?.id || flattenedRows.length === 0) {
-      continue
-    }
+   if (flattenedRows.length === 0) {
+  continue;
+}
 
     flattenedRows.sort((a, b) => {
       const aNum = typeof a.episodeNumber === "number" ? a.episodeNumber : Number.MAX_SAFE_INTEGER

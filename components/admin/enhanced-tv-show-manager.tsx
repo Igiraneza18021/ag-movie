@@ -9,10 +9,30 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { createClient } from "@/lib/supabase/client"
-import { searchTMDBTVShow, getTMDBTVShow, getTMDBImageUrl, getTMDBSeasonEpisodes, getNextEpisodeInfo, getAllEpisodesForSeason } from "@/lib/tmdb"
-import type { TMDBTVShow, TVShow } from "@/lib/types"
+import {
+  searchTMDBTVShow,
+  getTMDBTVShow,
+  getTMDBImageUrl,
+  getTMDBSeasonEpisodes,
+  getTMDBEpisode,
+} from "@/lib/tmdb"
+import type { Episode, Season, TMDBTVShow, TVShow } from "@/lib/types"
 import { Search, Plus, Tv, Edit, Trash2, Download, Wand2, RefreshCw } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
+
+
+type TMDBSeasonEpisode = {
+  id: number
+  episode_number: number
+  season_number: number
+  name: string
+  overview: string
+  still_path: string | null
+  air_date: string | null
+  runtime: number | null
+  vote_average: number
+  vote_count: number
+}
 
 export function EnhancedTVShowManager() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -37,8 +57,8 @@ export function EnhancedTVShowManager() {
 
   // Enhanced Episode management
   const [selectedShowForEpisodes, setSelectedShowForEpisodes] = useState<TVShow | null>(null)
-  const [episodes, setEpisodes] = useState<any[]>([])
-  const [seasons, setSeasons] = useState<any[]>([])
+  const [episodes, setEpisodes] = useState<Episode[]>([])
+  const [seasons, setSeasons] = useState<Season[]>([])
   const [selectedSeason, setSelectedSeason] = useState(1)
   const [newEpisode, setNewEpisode] = useState({
     season_number: 1,
@@ -50,7 +70,7 @@ export function EnhancedTVShowManager() {
     air_date: "",
     runtime: 0
   })
-  const [editingEpisode, setEditingEpisode] = useState<any>(null)
+  const [editingEpisode, setEditingEpisode] = useState<Episode | null>(null)
   const [autoFetchEnabled, setAutoFetchEnabled] = useState(true)
   const [fetchingEpisodes, setFetchingEpisodes] = useState(false)
 
@@ -125,12 +145,11 @@ export function EnhancedTVShowManager() {
     if (!selectedShowForEpisodes?.tmdb_id) return
 
     try {
-      const nextEpisodeInfo = await getNextEpisodeInfo(
-        selectedShowForEpisodes.tmdb_id, 
-        seasonNumber, 
-        episodeNumber - 1
+            const nextEpisodeInfo = await getTMDBEpisode(
+        selectedShowForEpisodes.tmdb_id,
+        seasonNumber,
+        episodeNumber
       )
-
       if (nextEpisodeInfo) {
         setNewEpisode(prev => ({
           ...prev,
@@ -158,10 +177,10 @@ export function EnhancedTVShowManager() {
 
     setFetchingEpisodes(true)
     try {
-      const tmdbEpisodes = await getAllEpisodesForSeason(
-        selectedShowForEpisodes.tmdb_id, 
+            const tmdbEpisodes = (await getTMDBSeasonEpisodes(
+        selectedShowForEpisodes.tmdb_id,
         selectedSeason
-      )
+      )) as TMDBSeasonEpisode[]
 
       if (tmdbEpisodes.length > 0) {
         // Create seasons if they don't exist
@@ -196,10 +215,10 @@ export function EnhancedTVShowManager() {
         }
 
         // Insert all episodes
-        const episodesToInsert = tmdbEpisodes.map(episode => ({
+        const episodesToInsert = tmdbEpisodes.map((episode: TMDBSeasonEpisode) => ({
           season_id: seasonId,
           tv_show_id: selectedShowForEpisodes.id,
-          tmdb_id: episode.tmdb_id,
+          tmdb_id: episode.id,
           episode_number: episode.episode_number,
           season_number: episode.season_number,
           name: episode.name,
@@ -322,6 +341,143 @@ export function EnhancedTVShowManager() {
         description: "Failed to add episode",
         variant: "destructive",
       })
+    }
+  }
+
+  const handleSearch = async () => {
+    const query = searchQuery.trim()
+    if (!query) return
+    setLoading(true)
+    try {
+      const result = await searchTMDBTVShow(query)
+      setSearchResults(Array.isArray(result?.results) ? result.results as TMDBTVShow[] : [])
+      if (!result?.results?.length) toast({ title: "No results", description: "No TV shows matched that search." })
+    } catch (error) {
+      toast({ title: "Search failed", description: error instanceof Error ? error.message : "Could not search TMDB.", variant: "destructive" })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSelectShow = async (show: TMDBTVShow) => {
+    setLoading(true)
+    try {
+      const details = await getTMDBTVShow(show.id) as TMDBTVShow
+      setSelectedShow(details)
+      setTrailerUrl("")
+      setDownloadUrl("")
+      setNarrator("")
+      setIsScheduled(false)
+      setScheduledDate("")
+    } catch (error) {
+      toast({ title: "Could not load show", description: error instanceof Error ? error.message : "TMDB request failed.", variant: "destructive" })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleAddShow = async () => {
+    if (!selectedShow) return
+    setLoading(true)
+    try {
+      const supabase = createClient()
+      const payload = {
+        tmdb_id: selectedShow.id,
+        name: selectedShow.name,
+        overview: selectedShow.overview || null,
+        poster_path: selectedShow.poster_path || null,
+        backdrop_path: selectedShow.backdrop_path || null,
+        first_air_date: selectedShow.first_air_date || null,
+        last_air_date: selectedShow.last_air_date || null,
+        number_of_seasons: selectedShow.number_of_seasons ?? null,
+        number_of_episodes: selectedShow.number_of_episodes ?? null,
+        vote_average: selectedShow.vote_average ?? null,
+        vote_count: selectedShow.vote_count ?? null,
+        genres: selectedShow.genres ?? [],
+        trailer_url: trailerUrl || null,
+        download_url: downloadUrl || null,
+        narrator: narrator || null,
+        status: isScheduled ? "coming_soon" : "active",
+        scheduled_release: isScheduled && scheduledDate ? new Date(scheduledDate).toISOString() : null,
+      }
+      const { error } = await supabase.from("tv_shows").insert(payload)
+      if (error) throw error
+      toast({ title: "Success", description: `${selectedShow.name} was added.` })
+      setSelectedShow(null)
+      setSearchResults([])
+      setSearchQuery("")
+      await loadExistingShows()
+    } catch (error) {
+      toast({ title: "Could not add TV show", description: error instanceof Error ? error.message : "Database insert failed.", variant: "destructive" })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleEditShow = async (show: TVShow) => {
+    const nextTrailer = window.prompt("Trailer URL", show.trailer_url ?? "")
+    if (nextTrailer === null) return
+    const nextDownload = window.prompt("Download URL", show.download_url ?? "")
+    if (nextDownload === null) return
+    const nextNarrator = window.prompt("Narrator", show.narrator ?? "")
+    if (nextNarrator === null) return
+    try {
+      const supabase = createClient()
+      const { error } = await supabase.from("tv_shows").update({
+        trailer_url: nextTrailer.trim() || null,
+        download_url: nextDownload.trim() || null,
+        narrator: nextNarrator.trim() || null,
+      }).eq("id", show.id)
+      if (error) throw error
+      toast({ title: "Show updated", description: show.name })
+      await loadExistingShows()
+    } catch (error) {
+      toast({ title: "Update failed", description: error instanceof Error ? error.message : "Could not update show.", variant: "destructive" })
+    }
+  }
+
+  const handleDeleteShow = async (showId: string) => {
+    try {
+      const supabase = createClient()
+      const { error } = await supabase.from("tv_shows").delete().eq("id", showId)
+      if (error) throw error
+      if (selectedShowForEpisodes?.id === showId) setSelectedShowForEpisodes(null)
+      toast({ title: "TV show deleted" })
+      await loadExistingShows()
+    } catch (error) {
+      toast({ title: "Delete failed", description: error instanceof Error ? error.message : "Could not delete show.", variant: "destructive" })
+    }
+  }
+
+  const handleEditEpisode = async (episode: Episode) => {
+    const nextName = window.prompt("Episode name", episode.name)
+    if (nextName === null) return
+    const nextEmbed = window.prompt("Embed URL", episode.embed_url ?? "")
+    if (nextEmbed === null) return
+    const nextDownload = window.prompt("Download URL", episode.download_url ?? "")
+    if (nextDownload === null) return
+    try {
+      const supabase = createClient()
+      const { error } = await supabase.from("episodes").update({
+        name: nextName.trim(), embed_url: nextEmbed.trim(), download_url: nextDownload.trim() || null,
+      }).eq("id", episode.id)
+      if (error) throw error
+      toast({ title: "Episode updated" })
+      if (selectedShowForEpisodes) await loadEpisodes(selectedShowForEpisodes.id, selectedSeason)
+    } catch (error) {
+      toast({ title: "Update failed", description: error instanceof Error ? error.message : "Could not update episode.", variant: "destructive" })
+    }
+  }
+
+  const handleDeleteEpisode = async (episodeId: string) => {
+    try {
+      const supabase = createClient()
+      const { error } = await supabase.from("episodes").delete().eq("id", episodeId)
+      if (error) throw error
+      toast({ title: "Episode deleted" })
+      if (selectedShowForEpisodes) await loadEpisodes(selectedShowForEpisodes.id, selectedSeason)
+    } catch (error) {
+      toast({ title: "Delete failed", description: error instanceof Error ? error.message : "Could not delete episode.", variant: "destructive" })
     }
   }
 

@@ -58,7 +58,12 @@ export async function GET() {
       changefreq: 'weekly'
     }))
 
-    const allPages = [...staticPages, ...moviePages, ...tvShowPages]
+    const allPages: Array<{
+      url: string
+      priority: number
+      changefreq: string
+      lastmod?: string | null
+    }> = [...staticPages, ...moviePages, ...tvShowPages]
     
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

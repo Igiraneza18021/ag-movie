@@ -11,11 +11,14 @@ const PROVIDER_ALIAS_HOSTS: Record<string, string[]> = {
   "vibuxer.com": ["dhcplay.com"],
 }
 
+const RESOLVE_CACHE_TTL_MS = 5 * 60 * 1000
+const resolveCache = new Map<string, { hlsUrl: string; referer: string; expiresAt: number }>()
+
 function decodePossiblyEscaped(value: string) {
   return value
     .replace(/\\\//g, "/")
     .replace(/\\u002F/gi, "/")
-    .replace(/&amp;/g, "&")
+    .replace(/&/g, "&")
 }
 
 function unpackPackerScripts(source: string) {
@@ -31,7 +34,6 @@ function unpackPackerScripts(source: string) {
 
     for (let index = count - 1; index >= 0; index -= 1) {
       const replacement = dictionary[index]
-
       if (replacement) {
         payload = payload.replace(new RegExp(`\\b${index.toString(radix)}\\b`, "g"), replacement)
       }
@@ -41,6 +43,24 @@ function unpackPackerScripts(source: string) {
   }
 
   return unpacked.join("\n")
+}
+
+function decodeBase64Candidates(source: string) {
+  const decoded: string[] = []
+  const atobPattern = /atob\(\s*["']([A-Za-z0-9+/=]{20,})["']\s*\)/g
+
+  for (const match of source.matchAll(atobPattern)) {
+    try {
+      const text = Buffer.from(match[1], "base64").toString("utf8")
+      if (text.includes(".m3u8") || text.includes("http")) {
+        decoded.push(text)
+      }
+    } catch {
+      continue
+    }
+  }
+
+  return decoded.join("\n")
 }
 
 function isBlockedUrl(value: string) {
@@ -64,39 +84,38 @@ function isBlockedUrl(value: string) {
   }
 }
 
-function findHlsUrl(source: string, baseUrl: string) {
-  const decodedSource = decodePossiblyEscaped(source)
-  const searchableSource = `${decodedSource}\n${unpackPackerScripts(decodedSource)}`
-  const candidates = [
-    ...searchableSource.matchAll(/\b(https?:\/\/[^\s"'<>\\]+?\.m3u8(?:\?[^\s"'<>\\]*)?)/gi),
-    ...searchableSource.matchAll(/["']([^"']+?\.m3u8(?:\?[^"']*)?)["']/gi),
-  ]
-  const seen = new Set<string>()
-
-  for (const candidate of candidates) {
-    const value = decodePossiblyEscaped(candidate[1])
-
-    try {
-      const hlsUrl = new URL(value, baseUrl).toString()
-
-      if (!seen.has(hlsUrl) && !isBlockedUrl(hlsUrl)) {
-        seen.add(hlsUrl)
-        return hlsUrl
-      }
-    } catch {
-      continue
-    }
-  }
-
-  return null
-}
-
 function toAbsoluteUrl(value: string, baseUrl: string) {
   try {
     return new URL(decodePossiblyEscaped(value), baseUrl).toString()
   } catch {
     return null
   }
+}
+
+function findHlsUrl(source: string, baseUrl: string) {
+  const decodedSource = decodePossiblyEscaped(source)
+  const unpacked = unpackPackerScripts(decodedSource)
+  const base64Decoded = decodeBase64Candidates(`${decodedSource}\n${unpacked}`)
+  const searchableSource = `${decodedSource}\n${unpacked}\n${base64Decoded}`
+
+  const candidates = [
+    ...searchableSource.matchAll(/\b(https?:\/\/[^\s"'<>\\]+?\.m3u8(?:\?[^\s"'<>\\]*)?)/gi),
+    ...searchableSource.matchAll(/["']((?:https?:)?\/\/[^"']+?\.m3u8(?:\?[^"']*)?)["']/gi),
+    ...searchableSource.matchAll(/["']([^"']+?\.m3u8(?:\?[^"']*)?)["']/gi),
+    ...searchableSource.matchAll(/(?:file|src|source|hls|url)\s*[:=]\s*["']([^"']+?\.m3u8(?:\?[^"']*)?)["']/gi),
+  ]
+
+  const seen = new Set<string>()
+
+  for (const candidate of candidates) {
+    const hlsUrl = toAbsoluteUrl(candidate[1], baseUrl)
+    if (hlsUrl && !seen.has(hlsUrl) && !isBlockedUrl(hlsUrl)) {
+      seen.add(hlsUrl)
+      return hlsUrl
+    }
+  }
+
+  return null
 }
 
 function extractEmbedRedirectUrls(source: string, baseUrl: string) {
@@ -108,7 +127,9 @@ function extractEmbedRedirectUrls(source: string, baseUrl: string) {
     /location\.replace\(\s*["']([^"']+)["']\s*\)/gi,
     /location\.assign\(\s*["']([^"']+)["']\s*\)/gi,
     /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^"']*url=([^"'>\s]+)[^"']*["']/gi,
+    /<iframe[^>]+src=["']([^"']+)["']/gi,
   ]
+
   const redirects: string[] = []
   const seen = new Set<string>()
 
@@ -126,26 +147,25 @@ function extractEmbedRedirectUrls(source: string, baseUrl: string) {
 
 function isLoadingShellPage(source: string) {
   const decodedSource = decodePossiblyEscaped(source)
-  return /<title>\s*loading\.\.\.\s*<\/title>/i.test(decodedSource)
-    || /page is loading,\s*please wait/i.test(decodedSource)
+  return (
+    /<title>\s*loading\.\.\.\s*<\/title>/i.test(decodedSource) ||
+    /page is loading,\s*please wait/i.test(decodedSource)
+  )
 }
 
 function getFallbackEmbedUrls(embedUrl: string) {
   const url = new URL(embedUrl)
   const hostnames = PROVIDER_ALIAS_HOSTS[url.hostname.toLowerCase()] ?? []
-
   return hostnames.map((hostname) => `https://${hostname}${url.pathname}${url.search}`)
 }
 
 function getResolveAttempts(embedUrl: string) {
   const seen = new Set<string>()
-  const attempts = [embedUrl, ...getFallbackEmbedUrls(embedUrl)].filter((value) => {
+  return [embedUrl, ...getFallbackEmbedUrls(embedUrl)].filter((value) => {
     if (seen.has(value)) return false
     seen.add(value)
     return true
   })
-
-  return attempts
 }
 
 async function fetchEmbedPage(embedUrl: string) {
@@ -158,6 +178,7 @@ async function fetchEmbedPage(embedUrl: string) {
       Referer: `${upstream.origin}/`,
     },
     cache: "no-store",
+    redirect: "follow",
   })
 
   return {
@@ -180,14 +201,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ hlsUrl: embedUrl, referer: embedUrl })
     }
 
+    const cached = resolveCache.get(embedUrl)
+    if (cached && cached.expiresAt > Date.now()) {
+      return NextResponse.json({ hlsUrl: cached.hlsUrl, referer: cached.referer })
+    }
+
     const attempts = [...getResolveAttempts(embedUrl)]
     const attemptedUrls = new Set<string>()
     let lastStatus = 500
+    const MAX_ATTEMPTS = 6
 
-    for (let index = 0; index < attempts.length; index += 1) {
+    for (let index = 0; index < attempts.length && attemptedUrls.size < MAX_ATTEMPTS; index += 1) {
       const attemptUrl = attempts[index]
-      if (isBlockedUrl(attemptUrl)) continue
-      if (attemptedUrls.has(attemptUrl)) continue
+      if (isBlockedUrl(attemptUrl) || attemptedUrls.has(attemptUrl)) continue
       attemptedUrls.add(attemptUrl)
 
       let result: Awaited<ReturnType<typeof fetchEmbedPage>>
@@ -206,8 +232,12 @@ export async function POST(request: NextRequest) {
       if (!response.ok) continue
 
       const hlsUrl = findHlsUrl(html, finalUrl)
-
       if (hlsUrl) {
+        resolveCache.set(embedUrl, {
+          hlsUrl,
+          referer: finalUrl,
+          expiresAt: Date.now() + RESOLVE_CACHE_TTL_MS,
+        })
         return NextResponse.json({ hlsUrl, referer: finalUrl })
       }
 
@@ -224,10 +254,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (lastStatus >= 400) {
-      return NextResponse.json(
-        { error: `Embed page returned ${lastStatus}.` },
-        { status: lastStatus },
-      )
+      return NextResponse.json({ error: `Embed page returned ${lastStatus}.` }, { status: lastStatus })
     }
 
     return NextResponse.json({ error: "No HLS stream was found in the embed page." }, { status: 404 })

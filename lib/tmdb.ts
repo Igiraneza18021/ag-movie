@@ -158,7 +158,7 @@ export async function getTMDBSeasonEpisodes(tvId: number, seasonNumber: number) 
   return data.episodes || []
 }
 
-export function getTMDBImageUrl(path: string, size = "w500") {
+export function getTMDBImageUrl(path: string | null | undefined, size = "w500") {
   if (!path) return "/placeholder.svg?height=750&width=500"
   const cleanPath = path.startsWith('/') ? path : `/${path}`
   return `/api/tmdb-image?path=${encodeURIComponent(cleanPath)}&size=${size}`

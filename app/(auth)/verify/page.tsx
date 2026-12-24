@@ -73,13 +73,19 @@ function VerifyContent() {
     }
   }
 
-  const handleResend = async () => {
+    const handleResend = async () => {
+    if (type !== "signup") {
+      toast.error("Resending this verification type is not supported yet.")
+      return
+    }
+
     setResending(true)
     try {
       const { error } = await supabase.auth.resend({
-        type: type === "signup" ? "signup" : "recovery",
+        type: "signup",
         email,
       })
+
       if (error) throw error
       toast.success("New verification code sent!")
     } catch (error: any) {

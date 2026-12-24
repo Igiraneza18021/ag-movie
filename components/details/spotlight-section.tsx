@@ -388,7 +388,7 @@ export function SpotlightSection({
         return "shared"
       }
 
-      if (navigator.clipboard?.writeText) {
+      if (navigator.clipboard) {
         await navigator.clipboard.writeText(shareClipboardText)
         toast({
           title: "Caption copied",
@@ -425,7 +425,7 @@ export function SpotlightSection({
       }
 
       if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-        if (navigator.clipboard?.writeText) {
+        if (navigator.clipboard) {
           try {
             await navigator.clipboard.writeText(shareClipboardText)
           } catch {
@@ -434,7 +434,7 @@ export function SpotlightSection({
         }
 
         await navigator.share(fileShareData)
-        if (navigator.clipboard?.writeText) {
+        if (navigator.clipboard) {
           toast({
             title: "Ready to post",
             description: "The image was shared, and your caption is copied so you can paste it into Reels, Posts, or Stories.",
@@ -449,7 +449,7 @@ export function SpotlightSection({
         return
       }
 
-      if (navigator.clipboard?.writeText) {
+      if (navigator.clipboard) {
         try {
           await navigator.clipboard.writeText(shareClipboardText)
           toast({
@@ -670,7 +670,7 @@ export function SpotlightSection({
                 first_air_date={mediaType === "tv" ? (item as TVShow).first_air_date : undefined}
                 number_of_episodes={mediaType === "tv" ? (item as TVShow).number_of_episodes : undefined}
                 variant="ghost"
-                size="default"
+                size="md"
                 iconOnly={false}
                 showText={true}
                 className="bg-white/10 text-white px-3 sm:px-6 py-2 sm:py-4 rounded-lg font-bold text-sm sm:text-lg flex items-center gap-2 sm:gap-3 hover:bg-white/20 shadow-lg border border-white/20 backdrop-blur-sm transition-all h-auto"
