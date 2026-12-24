@@ -1,57 +1,95 @@
-import { NextRequest, NextResponse } from "next/server"
-import dns from "dns"
+﻿import { NextRequest, NextResponse } from "next/server"
+import dns from "node:dns"
 
-// Force Node.js to resolve DNS using IPv4 first.
-// This prevents slow IPv6 connection hangs/timeouts common in Node.js (Node 17+).
+export const runtime = "nodejs"
+
 try {
   dns.setDefaultResultOrder("ipv4first")
-} catch (e) {
-  console.warn("Could not set DNS result order to ipv4first:", e)
+} catch (error) {
+  console.warn("Could not set DNS result order:", error)
 }
+
+const IMAGE_TIMEOUT_MS = 15000
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
+
   const path = searchParams.get("path")
   const size = searchParams.get("size") || "w500"
 
-  if (!path || path === "null" || path === "undefined" || path === "") {
+  if (
+    !path ||
+    path === "null" ||
+    path === "undefined" ||
+    !path.startsWith("/") ||
+    path.includes("..") ||
+    /[?#\\\u0000-\u001f]/.test(path)
+  ) {
     return servePlaceholder()
   }
 
-  // Ensure path starts with a slash
-  const cleanPath = path.startsWith("/") ? path : `/${path}`
-  const imageUrl = `https://image.tmdb.org/t/p/${size}${cleanPath}`
+  if (!/^(original|w\d{2,4})$/.test(size)) {
+    return servePlaceholder()
+  }
+
+  const imageUrl = `https://image.tmdb.org/t/p/${size}${path}`
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => {
+    controller.abort()
+  }, IMAGE_TIMEOUT_MS)
 
   try {
-    // Set a timeout of 6 seconds
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 6000)
-
     const response = await fetch(imageUrl, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      }
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+        Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+      },
+      cache: "force-cache",
     })
-    clearTimeout(timeoutId)
 
     if (!response.ok) {
-      console.warn(`TMDB fetch failed for ${imageUrl}: ${response.status} ${response.statusText}`)
+      console.warn(
+        `TMDB image request failed: HTTP ${response.status} (${size}${path})`
+      )
       return servePlaceholder()
     }
 
-    const contentType = response.headers.get("content-type") || "image/jpeg"
+    const contentType = response.headers.get("content-type") || ""
+
+    if (!contentType.toLowerCase().startsWith("image/")) {
+      console.warn(`TMDB returned a non-image response: ${contentType}`)
+      return servePlaceholder()
+    }
+
+    // Keep the timeout active while the image body downloads.
     const buffer = await response.arrayBuffer()
 
-    return new NextResponse(buffer, {
+    if (buffer.byteLength === 0) {
+      console.warn(`TMDB returned an empty image: ${size}${path}`)
+      return servePlaceholder()
+    }
+
+    return new NextResponse(new Uint8Array(buffer), {
+      status: 200,
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, max-age=86400, stale-while-revalidate=43200", // cache for 1 day in browser
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=43200",
+        "X-Content-Type-Options": "nosniff",
       },
     })
   } catch (error) {
-    console.error("Error proxying TMDB image, serving placeholder:", error)
+    const message =
+      error instanceof Error ? error.message : String(error)
+
+    console.error(
+      `TMDB image proxy failed (${size}${path}):`,
+      message
+    )
+
     return servePlaceholder()
+  } finally {
+    clearTimeout(timeoutId)
   }
 }
 
@@ -75,9 +113,11 @@ function servePlaceholder() {
   </svg>`
 
   return new NextResponse(svg, {
+    status: 200,
     headers: {
       "Content-Type": "image/svg+xml",
-      "Cache-Control": "public, max-age=3600", // cache placeholder for 1 hour
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "X-Content-Type-Options": "nosniff",
     },
   })
 }

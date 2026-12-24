@@ -1,0 +1,511 @@
+{
+  "generated_at": "2026-12-14T21:08:25.021Z",
+  "read_only": true,
+  "fields_checked": [
+    "id",
+    "tv_show_id",
+    "tmdb_id",
+    "season_number",
+    "episode_number",
+    "name"
+  ],
+  "total_episode_records": 52,
+  "shows": [
+    {
+      "show": {
+        "id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+        "name": "Lost In Love",
+        "tmdb_id": 108239,
+        "first_air_date": "2000-01-03",
+        "last_air_date": "2000-01-28",
+        "number_of_seasons": 1,
+        "number_of_episodes": 20,
+        "status": "active"
+      },
+      "episode_count": 20,
+      "missing_episode_tmdb_id": 0,
+      "duplicate_episode_numbers": [],
+      "episodes": [
+        {
+          "id": "9525d8c9-4999-4ab3-9590-8ce717d959c0",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 2403228,
+          "season_number": 1,
+          "episode_number": 1,
+          "name": "Episode 1"
+        },
+        {
+          "id": "5862766d-d9cf-4dc9-9aee-a217347f2d77",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064436,
+          "season_number": 1,
+          "episode_number": 2,
+          "name": "Episode 2"
+        },
+        {
+          "id": "f05bdb2b-ae34-4c0d-bbcb-80b216326107",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064437,
+          "season_number": 1,
+          "episode_number": 3,
+          "name": "Episode 3"
+        },
+        {
+          "id": "4ff56dcd-143b-4b3a-aaf6-44e336fca101",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064438,
+          "season_number": 1,
+          "episode_number": 4,
+          "name": "Episode 4"
+        },
+        {
+          "id": "bf27cd8c-c95e-4c79-8965-485ba8302513",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064439,
+          "season_number": 1,
+          "episode_number": 5,
+          "name": "Episode 5"
+        },
+        {
+          "id": "8b453fe0-0742-45cb-885d-a86da495c53e",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064440,
+          "season_number": 1,
+          "episode_number": 6,
+          "name": "Episode 6"
+        },
+        {
+          "id": "6d329768-3390-4746-a1d2-1447451db79d",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064441,
+          "season_number": 1,
+          "episode_number": 7,
+          "name": "Episode 7"
+        },
+        {
+          "id": "0512c660-6e92-4d68-be66-78d572165b01",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064442,
+          "season_number": 1,
+          "episode_number": 8,
+          "name": "Episode 8"
+        },
+        {
+          "id": "d46e2e60-190e-47ab-b4e1-94e3b5b6a5a4",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064443,
+          "season_number": 1,
+          "episode_number": 9,
+          "name": "Episode 9"
+        },
+        {
+          "id": "62d46187-aca3-4874-9f5f-b0094d02da35",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064444,
+          "season_number": 1,
+          "episode_number": 10,
+          "name": "Episode 10"
+        },
+        {
+          "id": "d9ae302f-1a45-49dd-8a1b-66672b6d7cda",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064445,
+          "season_number": 1,
+          "episode_number": 11,
+          "name": "Episode 11"
+        },
+        {
+          "id": "1e724646-5005-4c9e-ac52-1da650633890",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064446,
+          "season_number": 1,
+          "episode_number": 12,
+          "name": "Episode 12"
+        },
+        {
+          "id": "772f9539-ccd5-4327-ade3-2c71cfafca6f",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064447,
+          "season_number": 1,
+          "episode_number": 13,
+          "name": "Episode 13"
+        },
+        {
+          "id": "aab706dc-a194-46bc-9b5c-c80db60f4d54",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064448,
+          "season_number": 1,
+          "episode_number": 14,
+          "name": "Episode 14"
+        },
+        {
+          "id": "d304e1ac-c6c5-4e11-b16c-e2ee1e83a466",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064449,
+          "season_number": 1,
+          "episode_number": 15,
+          "name": "Episode 15"
+        },
+        {
+          "id": "c80bf6bf-8672-47b6-a426-e128b6eb3df9",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064450,
+          "season_number": 1,
+          "episode_number": 16,
+          "name": "Episode 16"
+        },
+        {
+          "id": "559f8076-2d60-418f-bb07-1409fbdd44b3",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064451,
+          "season_number": 1,
+          "episode_number": 17,
+          "name": "Episode 17"
+        },
+        {
+          "id": "087323df-1db0-444f-9a32-2f5ffe2bd31a",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064452,
+          "season_number": 1,
+          "episode_number": 18,
+          "name": "Episode 18"
+        },
+        {
+          "id": "8d8aa769-483e-4f0b-8184-e0d26f3aee17",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064453,
+          "season_number": 1,
+          "episode_number": 19,
+          "name": "Episode 19"
+        },
+        {
+          "id": "3a1c0931-e487-4f98-87ad-f0194e5e4046",
+          "tv_show_id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+          "tmdb_id": 3064454,
+          "season_number": 1,
+          "episode_number": 20,
+          "name": "Episode 20"
+        }
+      ]
+    },
+    {
+      "show": {
+        "id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+        "name": "Lost in Love",
+        "tmdb_id": 238711,
+        "first_air_date": "2023-11-02",
+        "last_air_date": "2024-05-02",
+        "number_of_seasons": 1,
+        "number_of_episodes": 26,
+        "status": "active"
+      },
+      "episode_count": 32,
+      "missing_episode_tmdb_id": 32,
+      "duplicate_episode_numbers": [
+        {
+          "season_episode": "1|20",
+          "records": [
+            {
+              "id": "706cd37c-1976-4016-aead-ac1bb56fdf3e",
+              "tmdb_id": 0,
+              "name": "Episode 20"
+            },
+            {
+              "id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d",
+              "tmdb_id": 0,
+              "name": "Episode 20"
+            }
+          ]
+        },
+        {
+          "season_episode": "1|21",
+          "records": [
+            {
+              "id": "200b370b-efe9-4022-b034-eee4b8607a72",
+              "tmdb_id": 0,
+              "name": "Episode 21"
+            },
+            {
+              "id": "2be26373-2a99-4c88-ae4b-950b9713e258",
+              "tmdb_id": 0,
+              "name": "Episode 21"
+            }
+          ]
+        },
+        {
+          "season_episode": "1|28",
+          "records": [
+            {
+              "id": "49e1d1a8-07b0-4fa1-9a26-530544459787",
+              "tmdb_id": 0,
+              "name": "Episode 28"
+            },
+            {
+              "id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc",
+              "tmdb_id": 0,
+              "name": "Episode 28"
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "65b0c43e-fd7a-4ce2-8e08-59b96c89a548",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 1,
+          "name": "Episode 1"
+        },
+        {
+          "id": "ea6acf33-78f6-4213-827c-9ee10890fc50",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 2,
+          "name": "Episode 2"
+        },
+        {
+          "id": "fb3dba1a-cec8-43d0-9e7a-bc28b7b0daff",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 3,
+          "name": "Episode 3"
+        },
+        {
+          "id": "41bcd8f1-5e8f-41cc-b337-b077ff699ba0",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 4,
+          "name": "Episode 4"
+        },
+        {
+          "id": "44008bcf-583a-4212-99d8-27c32a534251",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 5,
+          "name": "Episode 5"
+        },
+        {
+          "id": "8b1d1a42-5679-4899-ad58-f3ee46f67bbe",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 6,
+          "name": "Episode 6"
+        },
+        {
+          "id": "b37b995c-8f14-46d5-a74c-81a40b640841",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 7,
+          "name": "Episode 7"
+        },
+        {
+          "id": "71461291-00d6-42c5-b16f-2d0a1313c252",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 8,
+          "name": "Episode 8"
+        },
+        {
+          "id": "1ccaa97e-37cc-4c39-992c-ac2ee579c66f",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 9,
+          "name": "Episode 9"
+        },
+        {
+          "id": "719142fe-3d09-4768-aa7b-173227860d29",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 10,
+          "name": "Episode 10"
+        },
+        {
+          "id": "2adb7fba-706d-4acf-a3ce-39de30a3563b",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 11,
+          "name": "Episode 11"
+        },
+        {
+          "id": "960a7343-13bf-4c44-a477-635fa8acd6b0",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 12,
+          "name": "Episode 12"
+        },
+        {
+          "id": "0bed15ad-9e90-4180-818e-f4836bb265af",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 13,
+          "name": "Episode 13"
+        },
+        {
+          "id": "a2ede339-4310-4b38-969e-85f60b41e5f0",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 14,
+          "name": "Episode 14"
+        },
+        {
+          "id": "ab0fc6c2-21ec-4039-b7f9-b0476c2cf024",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 15,
+          "name": "Episode 15"
+        },
+        {
+          "id": "a879cb8f-9d44-47d4-a2fa-56217d85e68d",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 16,
+          "name": "Episode 16"
+        },
+        {
+          "id": "37e1a660-28ad-4b1f-af95-cd0a77ba7aa7",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 17,
+          "name": "Episode 17"
+        },
+        {
+          "id": "ffecf83c-cf61-46a7-86ee-62af3fe277ff",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 18,
+          "name": "Episode 18"
+        },
+        {
+          "id": "24cbd027-4681-416d-b6a7-7f3d5d2a086b",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 19,
+          "name": "Episode 19"
+        },
+        {
+          "id": "706cd37c-1976-4016-aead-ac1bb56fdf3e",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 20,
+          "name": "Episode 20"
+        },
+        {
+          "id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 20,
+          "name": "Episode 20"
+        },
+        {
+          "id": "200b370b-efe9-4022-b034-eee4b8607a72",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 21,
+          "name": "Episode 21"
+        },
+        {
+          "id": "2be26373-2a99-4c88-ae4b-950b9713e258",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 21,
+          "name": "Episode 21"
+        },
+        {
+          "id": "85ad8f63-d33f-4491-80cd-757843b203e0",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 22,
+          "name": "Episode 22"
+        },
+        {
+          "id": "d21efa69-54cf-4ea4-9edc-7623cf1f054b",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 23,
+          "name": "Episode 23"
+        },
+        {
+          "id": "b2a89bb9-31da-41a9-8156-15a0db9ee2a2",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 24,
+          "name": "Episode 24"
+        },
+        {
+          "id": "cee90e74-9def-44aa-8658-950b52dc795d",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 25,
+          "name": "Episode 25"
+        },
+        {
+          "id": "dd8ed210-b4cf-4e77-af95-28c0dafc6ed9",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 26,
+          "name": "Episode 26"
+        },
+        {
+          "id": "0cf0725b-2dc5-452b-b7c7-ba694195ae70",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 27,
+          "name": "Episode 27"
+        },
+        {
+          "id": "49e1d1a8-07b0-4fa1-9a26-530544459787",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 28,
+          "name": "Episode 28"
+        },
+        {
+          "id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 28,
+          "name": "Episode 28"
+        },
+        {
+          "id": "00916647-9e15-4228-afdf-eff63df5f8cb",
+          "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+          "tmdb_id": 0,
+          "season_number": 1,
+          "episode_number": 29,
+          "name": "Episode 29"
+        }
+      ]
+    }
+  ]
+}

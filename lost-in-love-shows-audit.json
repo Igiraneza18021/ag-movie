@@ -1,0 +1,22 @@
+[
+  {
+    "id": "4dfb7c93-8356-4adb-89b6-c05debad1fbe",
+    "name": "Lost In Love",
+    "tmdb_id": 108239,
+    "first_air_date": "2000-01-03",
+    "last_air_date": "2000-01-28",
+    "number_of_seasons": 1,
+    "number_of_episodes": 20,
+    "status": "active"
+  },
+  {
+    "id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+    "name": "Lost in Love",
+    "tmdb_id": 238711,
+    "first_air_date": "2023-11-02",
+    "last_air_date": "2024-05-02",
+    "number_of_seasons": 1,
+    "number_of_episodes": 26,
+    "status": "active"
+  }
+]

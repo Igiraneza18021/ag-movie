@@ -1,0 +1,22 @@
+[
+  {
+    "id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "name": "The Master of the House",
+    "tmdb_id": 134512,
+    "first_air_date": "2014-04-17",
+    "last_air_date": "2014-04-17",
+    "number_of_seasons": 1,
+    "number_of_episodes": 48,
+    "status": "active"
+  },
+  {
+    "id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "name": "Master of the House",
+    "tmdb_id": 250850,
+    "first_air_date": "2024-07-18",
+    "last_air_date": "2024-07-18",
+    "number_of_seasons": 1,
+    "number_of_episodes": 7,
+    "status": "active"
+  }
+]

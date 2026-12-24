@@ -1,0 +1,42 @@
+4a71c0c | 2025-09-28 14:06:26 +0200 | IGIRANEZA Patrick | Merge pull request #15 from Chaste-Djaziri/main
+9a7aa8e | 2025-09-28 14:05:24 +0200 | Chaste Djaziri | Shorten mobile navigation item labels
+41a2212 | 2025-09-28 13:59:53 +0200 | IGIRANEZA Patrick | Merge pull request #14 from Chaste-Djaziri/main
+89f5b87 | 2025-09-28 13:57:40 +0200 | Chaste Djaziri | Add list page and improve navigation, filtering, and PWA install
+c4f28ba | 2025-09-28 13:28:42 +0200 | IGIRANEZA Patrick | Merge pull request #13 from Chaste-Djaziri/main
+3573469 | 2025-09-28 13:27:37 +0200 | Chaste Djaziri | Add static pages and update sitemap for AG Movies
+740cee9 | 2025-09-28 13:00:27 +0200 | IGIRANEZA Patrick | Merge pull request #12 from Chaste-Djaziri/main
+d4cb16a | 2025-09-28 13:00:13 +0200 | IGIRANEZA Patrick | Merge pull request #11 from Manzi-Elvis/patch-1
+ce2275d | 2025-09-28 03:59:11 -0700 | Chaste Djaziri | Merge branch 'Igiraneza18021:main' into main
+d3d6c2a | 2025-09-28 12:58:29 +0200 | Chaste Djaziri | adds loading state
+ae69af7 | 2025-09-28 12:55:11 +0200 | Chaste Djaziri | adds 404 page
+6fbd94c | 2025-09-28 12:54:18 +0200 | Chaste Djaziri | seo update
+d928d22 | 2025-09-28 12:54:05 +0200 | Chaste Djaziri | part 2 display update
+89417c3 | 2025-09-28 12:41:19 +0200 | Chaste Djaziri | part 2 fix
+5c962b1 | 2025-09-28 01:33:30 +0200 | MANZI RURANGIRWA Elvis | Create README.md
+531149e | 2025-09-28 01:14:21 +0200 | IGIRANEZA Patrick | Merge pull request #10 from Chaste-Djaziri/main
+9b23c87 | 2025-09-28 01:13:44 +0200 | Chaste Djaziri | Update site URL to ag.micorp.pro across project
+b35279e | 2025-09-28 01:11:40 +0200 | IGIRANEZA Patrick | Merge pull request #9 from Chaste-Djaziri/main
+1bb6909 | 2025-09-28 01:10:48 +0200 | Chaste Djaziri | Merge branch 'main' of https://github.com/Chaste-Djaziri/ag-movie
+47836ea | 2025-09-28 01:10:25 +0200 | Chaste Djaziri | sitempa fix
+a3b403e | 2025-09-28 01:01:49 +0200 | IGIRANEZA Patrick | Merge pull request #8 from Chaste-Djaziri/main
+e4067dd | 2025-09-27 16:00:46 -0700 | Chaste Djaziri | Delete .env.local
+e3438af | 2025-09-27 16:00:36 -0700 | Chaste Djaziri | Delete .env
+46448fe | 2025-09-28 00:59:21 +0200 | IGIRANEZA Patrick | Merge pull request #7 from Chaste-Djaziri/main
+d03cad1 | 2025-09-28 00:58:49 +0200 | Chaste Djaziri | Update .gitignore
+82acc49 | 2025-09-28 00:58:11 +0200 | IGIRANEZA Patrick | Merge pull request #6 from Chaste-Djaziri/main
+e36d6bd | 2025-09-28 00:57:05 +0200 | Chaste Djaziri | Add advanced SEO metadata and structured data
+7694c68 | 2025-09-28 00:41:59 +0200 | IGIRANEZA Patrick | Merge pull request #5 from Chaste-Djaziri/main
+95b0b2a | 2025-09-28 00:40:21 +0200 | Chaste Djaziri | Merge branch 'main' of https://github.com/Chaste-Djaziri/ag-movie
+6a9cd22 | 2025-09-28 00:38:26 +0200 | Chaste Djaziri | vercel
+1d706a3 | 2025-09-27 16:15:38 +0200 | IGIRANEZA Patrick | Merge pull request #4 from Chaste-Djaziri/main
+c4da140 | 2025-09-27 07:14:30 -0700 | Chaste Djaziri | Merge branch 'Igiraneza18021:main' into main
+0495c5c | 2025-09-27 15:05:26 +0200 | Chaste Djaziri | add categorie page fix
+f962585 | 2025-09-27 14:58:37 +0200 | Chaste Djaziri | upload and episode fix
+271b387 | 2025-09-27 01:43:02 +0200 | Igiraneza18021 | add favicon
+4377981 | 2025-09-27 01:36:56 +0200 | IGIRANEZA Patrick | Merge pull request #3 from Chaste-Djaziri/main
+44385ba | 2025-09-27 01:34:47 +0200 | Chaste Djaziri | password protected
+9092e7d | 2025-09-27 01:29:23 +0200 | IGIRANEZA Patrick | Merge pull request #2 from Chaste-Djaziri/main
+4854f8e | 2025-09-27 01:28:29 +0200 | Chaste Djaziri | update web functionality
+5bec727 | 2025-09-27 00:54:51 +0200 | IGIRANEZA Patrick | Merge pull request #1 from Chaste-Djaziri/main
+675b3e8 | 2025-09-27 00:51:02 +0200 | Chaste Djaziri | update web
+0df6783 | 2025-09-26 23:59:40 +0200 | Igiraneza18021 | initial commit

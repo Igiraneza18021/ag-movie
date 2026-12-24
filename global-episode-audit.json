@@ -1,0 +1,4613 @@
+{
+  "generated_at": "2026-12-14T20:56:08.125Z",
+  "totals": {
+    "episodes": 1888,
+    "shows": 172,
+    "missing_embed": 0,
+    "missing_tmdb_id": 234,
+    "identical_embed_download": 78,
+    "invalid_embed_url": 1,
+    "duplicate_embed_groups": 67,
+    "cross_show_duplicate_groups": 59,
+    "duplicate_episode_number_groups": 5
+  },
+  "missing_embed": [],
+  "missing_tmdb_id": [
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 29,
+      "name": "Episode 29",
+      "episode_tmdb_id": 0,
+      "episode_id": "00916647-9e15-4228-afdf-eff63df5f8cb"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "018a4831-47cd-4972-8249-18a3822f15b3"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 8,
+      "name": "Final Episode",
+      "episode_tmdb_id": 0,
+      "episode_id": "04ac0616-68fc-4085-996d-81fc3d3e4e62"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "05e22e24-a50a-42e7-a2d6-4cdd23b9a815"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "081de10b-9763-4c93-a513-d5d855d9a363"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "08ac0c13-187b-44dd-a0fb-3575b9dd189d"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "0942e253-0716-4db4-9df3-6318361af885"
+    },
+    {
+      "show": "Berlin and the Lady with an Ermine",
+      "show_tmdb_id": 308014,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "0ad11ab0-c087-443f-81ed-2f460a89c063"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "0ae771d0-eea7-4eb2-88a1-1b76ddacac99"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "0b6937ae-6de7-4021-8541-6a472641bad7"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "0b8d9b2b-a005-4d2f-b00b-17dbdbf35e92"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "0b90d9cc-b196-4784-af11-4635a156f7a6"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 0,
+      "episode_id": "0bed15ad-9e90-4180-818e-f4836bb265af"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 8,
+      "name": "Episode 8 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "0c3b4f6c-8c59-4385-ad54-15f196847fb0"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 27,
+      "name": "Episode 27",
+      "episode_tmdb_id": 0,
+      "episode_id": "0cf0725b-2dc5-452b-b7c7-ba694195ae70"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "0d3cf5ae-d934-446b-bd00-20f60dc6eef5"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "0d6a1ce6-43e7-4e67-ae44-a9a7cae0e6ee"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 0,
+      "episode_id": "0d96244e-3827-4609-835d-17630ed1c7d5"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "0db9aff5-24b5-4508-82f7-2a13d4dacb77"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "0f6c6923-a50d-4ecf-94d9-e1558633376c"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "107ee26f-fafe-4d8e-b5de-f36c4d8b05d3"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 5,
+      "name": "EPisode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "14bc4738-c982-41e7-bfd2-9ad4f69ca633"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "163c34ac-8d4c-4b52-92ee-dea574b640a1"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "1715aea8-6083-4aa6-804a-9827c2660418"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "1ccaa97e-37cc-4c39-992c-ac2ee579c66f"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 21,
+      "name": "Episode 21",
+      "episode_tmdb_id": 0,
+      "episode_id": "200b370b-efe9-4022-b034-eee4b8607a72"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "2298f794-ee5d-415f-986b-a9d9f807a878"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 19,
+      "name": "Episode 19",
+      "episode_tmdb_id": 0,
+      "episode_id": "24cbd027-4681-416d-b6a7-7f3d5d2a086b"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "2699276a-87d4-451f-8a27-6cef015f3d3c"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 0,
+      "episode_id": "26b2c6e8-26b9-4e6a-90af-759828e55128"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "28cb6ed8-92c3-4d10-9f09-efa94076d53b"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "2903f20e-65a6-4a20-bc39-5e249ff40ff3"
+    },
+    {
+      "show": "Betaal",
+      "show_tmdb_id": 103759,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "29916607-0aaa-448d-8c49-792d66081f89"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "2a623445-18e1-4806-9545-6c230d1dbc39"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "2a82f683-93e1-496e-83e9-0ccb701b89ab"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "2adb7fba-706d-4acf-a3ce-39de30a3563b"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 21,
+      "name": "Episode 21",
+      "episode_tmdb_id": 0,
+      "episode_id": "2be26373-2a99-4c88-ae4b-950b9713e258"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "2d0eadf0-8541-4ba2-8ca6-662dc0afec7f"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "3034e488-995e-447b-a8a1-edd3d351f39a"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "31b3b51c-debe-4691-b31e-4febde4ba984"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 15,
+      "name": "Episode 15",
+      "episode_tmdb_id": 0,
+      "episode_id": "3252a82b-293c-4143-8236-e9d22138a0ad"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "345357c2-b2d9-4779-bf35-04bcfb4a0c60"
+    },
+    {
+      "show": "The Continental: From the World of John Wick",
+      "show_tmdb_id": 72710,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "36d91db1-bb44-4973-9cf4-21656be7c115"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 17,
+      "name": "Episode 17",
+      "episode_tmdb_id": 0,
+      "episode_id": "37e1a660-28ad-4b1f-af95-cd0a77ba7aa7"
+    },
+    {
+      "show": "Most Dangerous Game",
+      "show_tmdb_id": 90795,
+      "season": 1,
+      "episode": 2,
+      "name": "Most dangerous game B",
+      "episode_tmdb_id": 0,
+      "episode_id": "3994a43c-1f47-4c01-bc76-bdbd7a5b6794"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "3c3c35c5-3d21-4717-8502-78ca0a721e8d"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "4167b86c-c87b-4148-a636-e861f2a33e78"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "41bcd8f1-5e8f-41cc-b337-b077ff699ba0"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "428d7ba0-2784-4841-8185-14a58a486cc3"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "42e973a2-5bb1-426c-9fd7-0a317fac348e"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "43708e9f-195b-4f99-8f5c-d781df876653"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "44008bcf-583a-4212-99d8-27c32a534251"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14",
+      "episode_tmdb_id": 0,
+      "episode_id": "44412f1d-a20b-4863-8326-2b9570199f7b"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "44f64c16-981d-4241-aca5-66fa8a8a9985"
+    },
+    {
+      "show": "Memorist",
+      "show_tmdb_id": 99478,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "46fc1a47-7132-4dab-b330-5065338519c0"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "4944fea1-0dd3-43fe-abdf-e2634d06a3d6"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 28,
+      "name": "Episode 28",
+      "episode_tmdb_id": 0,
+      "episode_id": "49e1d1a8-07b0-4fa1-9a26-530544459787"
+    },
+    {
+      "show": "House of David",
+      "show_tmdb_id": 243881,
+      "season": 2,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "4a7c6f44-f6be-4de0-a26b-a962dd592cae"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "4b649ed8-333f-4948-ae6b-86b497c22705"
+    },
+    {
+      "show": "Night Has Come",
+      "show_tmdb_id": 229915,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "4d0679b2-fc7f-4a6f-90d2-1bcfd49d24f8"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "4d1c6dae-7d34-4b60-ae80-fa7cc703f87e"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "4d26071d-4497-4e4b-85af-ce95e0d48413"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12 finale",
+      "episode_tmdb_id": 0,
+      "episode_id": "4d3a87fb-aef1-4311-95a2-161357e644ef"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "4d3ffbb4-f68d-426b-927c-3ed81e399df6"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "4fc9cc12-c9ea-4031-a9be-a03b68192ba1"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "4fd389fb-2800-4cba-af17-d0bcbd973f58"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 28,
+      "name": "Episode 28",
+      "episode_tmdb_id": 0,
+      "episode_id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "5388fbbd-3498-4067-b0c1-e339986cf984"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "53fbb4bb-6196-464d-8f2b-30a696d663a7"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "555da208-41bb-4e21-bb26-766a85936f9f"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "55e64f09-178a-4914-9e8d-b456e161cf63"
+    },
+    {
+      "show": "The Ex-Wife",
+      "show_tmdb_id": 212196,
+      "season": 1,
+      "episode": 1,
+      "name": "EPisode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "56737f43-c530-405e-87b0-1db809c425f0"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 0,
+      "episode_id": "56eb4d9e-4e48-4922-92d8-b2b0d76f76a7"
+    },
+    {
+      "show": "The Ex-Wife",
+      "show_tmdb_id": 212196,
+      "season": 1,
+      "episode": 2,
+      "name": "EPisode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "591e681f-1079-4a75-a764-881d8c722083"
+    },
+    {
+      "show": "Berlin and the Lady with an Ermine",
+      "show_tmdb_id": 308014,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "595a5b9a-d7a2-4eaf-928c-9089a2239931"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "599a1511-261e-4a6f-b04d-adc4be3bea22"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "5a68757c-5431-4a8f-a0d3-09bcb4f352da"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "5ae196e5-6bfe-4d69-976c-6400ec130ff7"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "5b5be7ac-7fb7-454a-a52b-61b7d84a394c"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 0,
+      "episode_id": "5b62d10f-5a73-47c7-9d8d-2e8b72af36ea"
+    },
+    {
+      "show": "Berlin and the Lady with an Ermine",
+      "show_tmdb_id": 308014,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "5be29207-16d3-46c3-9c82-84fc1890eb89"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "5bf966b4-5979-4939-a159-8f7cfe83ef79"
+    },
+    {
+      "show": "House of David",
+      "show_tmdb_id": 243881,
+      "season": 2,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "5dc74e18-23c3-4854-9cd6-a61c3687cebe"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "5eaecd8c-accd-4b96-a004-c76312591f05"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "5f10968e-9416-49e2-b728-3af27d3eda94"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "609c29c2-3366-4fb2-adcf-6a8e03b5d526"
+    },
+    {
+      "show": "Betaal",
+      "show_tmdb_id": 103759,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "6280f568-05b1-486c-90c4-1ecfb2fb3966"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "65b0c43e-fd7a-4ce2-8e08-59b96c89a548"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "65fb41eb-6fb2-491f-91c3-095d47399e42"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "6a9891eb-97e7-4760-9797-966c41cfbc04"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 5,
+      "name": "Eoisode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "6b9fb60e-732f-4a51-8401-2ac1a205d715"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "6d03be19-18e9-446c-875b-f9428771aeb5"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 15,
+      "name": "Episode 15",
+      "episode_tmdb_id": 0,
+      "episode_id": "6deece60-37e5-426e-91a3-6e09ad42a2ba"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "6df0f5e0-65e8-45bd-95df-0aea88bdd110"
+    },
+    {
+      "show": "Betaal",
+      "show_tmdb_id": 103759,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "6ed1540f-dc9b-40d7-9418-9292e25691b2"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 20,
+      "name": "Episode 20",
+      "episode_tmdb_id": 0,
+      "episode_id": "706cd37c-1976-4016-aead-ac1bb56fdf3e"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "7075b9ac-2fe7-467d-b21c-027a4e9bc84b"
+    },
+    {
+      "show": "Betaal",
+      "show_tmdb_id": 103759,
+      "season": 1,
+      "episode": 4,
+      "name": "Episod 4 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "70dd6de0-211b-4567-bec6-c673197ad8f3"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "711fb456-111d-454d-9778-25fd942d7a8f"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "71461291-00d6-42c5-b16f-2d0a1313c252"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "719142fe-3d09-4768-aa7b-173227860d29"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 0,
+      "episode_id": "722186ff-eb3b-4568-8c4e-195198aada44"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "73b9fb1d-8d08-41e1-a513-a45d15d6f18c"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 17,
+      "name": "Episode 17",
+      "episode_tmdb_id": 0,
+      "episode_id": "74bb460d-3b1f-4dc9-bc40-8ccb3febc64e"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "74bc7e41-6528-4059-85d1-bad071299ba7"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "76436585-9a85-4c35-b7ba-d0bb4316b8ef"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 0,
+      "episode_id": "76a35710-e3b3-4d3c-a333-c9401f4b7d63"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "7bf33904-c724-4233-87a8-e6cb3992b1a3"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 16,
+      "name": "Episode 16 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "7d1f9bd9-fb5f-4ddf-a715-f8382e2fd990"
+    },
+    {
+      "show": "Most Dangerous Game",
+      "show_tmdb_id": 90795,
+      "season": 1,
+      "episode": 1,
+      "name": "Most dangerous game A",
+      "episode_tmdb_id": 0,
+      "episode_id": "7d5fb91d-439e-4cf1-8e3a-054e5567519b"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "7df207bf-54ac-4dad-b37d-f21dc80e9c82"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "810a8bd6-5b00-4f0c-81d1-05af7c93b503"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 3,
+      "name": "Episod 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "8145c14b-cbb1-4a02-a607-c920e2a9ff55"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "82c380fa-8483-4c18-97df-70303aeb63f7"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "83c0c28f-0c5a-4335-a14b-648b5809f48f"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "8472d00c-cb61-408a-9bbe-912505c06297"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 22,
+      "name": "Episode 22",
+      "episode_tmdb_id": 0,
+      "episode_id": "85ad8f63-d33f-4491-80cd-757843b203e0"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "86650d32-c8e8-4683-99fe-8bd0c358bd38"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 18,
+      "name": "Episode 18 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "86d15827-a2d6-49af-9e11-a6b68f0f6ead"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "86ea5219-c265-41e6-9061-586cb584caa9"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "870e1bbf-7b26-4e59-968c-87694a08b207"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "8771f007-74a7-4b10-899b-3bb97096ace0"
+    },
+    {
+      "show": "Berlin and the Lady with an Ermine",
+      "show_tmdb_id": 308014,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "877676f0-9845-4d24-8a2c-a5ce43edb7ae"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 16,
+      "name": "Episode 16",
+      "episode_tmdb_id": 0,
+      "episode_id": "8a8e4174-568c-4c77-adcf-64f7f00d19e1"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "8b154644-b62a-46e4-9ccb-832bf619e4b2"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "8b1d1a42-5679-4899-ad58-f3ee46f67bbe"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 8,
+      "name": "Episode 8 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "8b4da14a-e973-45f6-9d8b-c5862401fca7"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "8cb32257-ef50-44a1-9119-21ae87488ac4"
+    },
+    {
+      "show": "Berlin and the Lady with an Ermine",
+      "show_tmdb_id": 308014,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "8de27902-87e7-42ba-a9f7-35b120dda3ef"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "8e9d5dfb-eec1-4285-a6fd-aec5974748f8"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "8f9da794-739f-4407-bc44-3ef7829b62e0"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "8fe18745-3b8f-42b6-bc71-c424e22b25ed"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "903f9b72-13ad-4602-9fb1-624ffe05bb58"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "912d9e84-ea11-4def-9942-e78824c1f901"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14",
+      "episode_tmdb_id": 0,
+      "episode_id": "9438972c-c585-481e-8310-23dedf1b1613"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "9449e283-f00a-4bba-a63d-0b70b4daeccd"
+    },
+    {
+      "show": "The Assassin",
+      "show_tmdb_id": 262352,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "947f2223-2422-4747-9048-2458b892c514"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "94b59a80-1cb9-41f8-b2b9-f7c3718dc238"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 0,
+      "episode_id": "960a7343-13bf-4c44-a477-635fa8acd6b0"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "96409603-6c1e-465d-9a7b-95f5fa6ea8a7"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "9964a4eb-ec1a-4d12-8a41-e885cf5e1329"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "9b013ff6-d28b-4937-85e8-4e53821fc9a3"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "9bbd8816-dbfe-420e-b216-a7c209a8cd63"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "9c3ce52e-f28e-440d-bf3e-ffd1564fe5e4"
+    },
+    {
+      "show": "Outer Banks",
+      "show_tmdb_id": 100757,
+      "season": 2,
+      "episode": 5,
+      "name": "Episode 5 ",
+      "episode_tmdb_id": 0,
+      "episode_id": "9ca4041c-3051-47a0-9df7-2769a53ae426"
+    },
+    {
+      "show": "The I-Land",
+      "show_tmdb_id": 90755,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "9cc2a23e-7898-4a91-8c6f-7841667b7d1b"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 8 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "9cedf899-4488-414c-bd5d-69ef162a4119"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "9fc124e4-6601-4f44-b09d-8c499d1148fd"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "a21d6cd6-8f21-4846-9140-3a4da5ab6b7c"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14",
+      "episode_tmdb_id": 0,
+      "episode_id": "a2ede339-4310-4b38-969e-85f60b41e5f0"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "a327cd71-7f82-4ef3-ab7c-c6f71d734d16"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "a51c83fd-4622-402c-8ce3-517dbbc9e5e9"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "a5b43a0b-ca9c-4c27-b995-10f2518c30ea"
+    },
+    {
+      "show": "Memorist",
+      "show_tmdb_id": 99478,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "a6139e0c-0f57-4a82-924a-068712a43d38"
+    },
+    {
+      "show": "The Continental: From the World of John Wick",
+      "show_tmdb_id": 72710,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "a6b17b8b-3d75-41f4-9536-1a6c35d3e246"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 16,
+      "name": "Episode 16",
+      "episode_tmdb_id": 0,
+      "episode_id": "a879cb8f-9d44-47d4-a2fa-56217d85e68d"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "a8995a65-3cff-49fa-965a-5e9b85e3af85"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "a99a67fd-a33d-438f-b63d-542e04e050fd"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 2,
+      "episode": 1,
+      "name": "EPisode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "aa5aa398-1443-4101-b4a3-6db5f986ab49"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "ab02a53a-9e1d-41a7-8718-ea2f2fb1d5fa"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 15,
+      "name": "Episode 15",
+      "episode_tmdb_id": 0,
+      "episode_id": "ab0fc6c2-21ec-4039-b7f9-b0476c2cf024"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "ab6db3b6-229f-4efc-a67f-c6b860f83d77"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 0,
+      "episode_id": "ac282955-acd9-45f0-8a35-f2fabd5c90f6"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "ac307775-63d3-4279-82e1-ab3415ebb20e"
+    },
+    {
+      "show": "Memorist",
+      "show_tmdb_id": 99478,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "acbf6281-a710-43d2-8d92-b6a10ba8c8fe"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "acdebef1-c8b7-4a1d-b862-102224f8fcb5"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 15,
+      "name": "Episode 15",
+      "episode_tmdb_id": 0,
+      "episode_id": "adac4bf3-1022-4f90-b4d1-fbacdd1debdb"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "b013798d-a52a-4a60-8b85-94c4a082fb51"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "b0a911b5-29c4-4fd0-ae55-c894d84e4a49"
+    },
+    {
+      "show": "Memorist",
+      "show_tmdb_id": 99478,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "b1f59421-ee15-4002-810e-0c3705ce3045"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 24,
+      "name": "Episode 24",
+      "episode_tmdb_id": 0,
+      "episode_id": "b2a89bb9-31da-41a9-8156-15a0db9ee2a2"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "b3716ba9-a997-4304-84d8-d19dc2fc0e46"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "b37b995c-8f14-46d5-a74c-81a40b640841"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "b41fc96e-85bb-4140-830c-ad3082159d3c"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "b44efc88-d94c-45cb-b450-f0244ac410ba"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "b54ce29f-f39d-4359-b0f0-350087b4768a"
+    },
+    {
+      "show": "Night Has Come",
+      "show_tmdb_id": 229915,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "b5f6f7f0-cea9-4901-84ab-a7a967a7747c"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "b7950253-29ea-4b39-911f-c04350487031"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "baab8ee8-bc39-4c73-86e3-7561eb09157c"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "bd42385a-8c3a-49f8-b0b4-0fe3a1516a19"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 6,
+      "name": "Episode 6 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "be08d689-4fa8-451e-ba70-f13b8f8f4f59"
+    },
+    {
+      "show": "The Continental: From the World of John Wick",
+      "show_tmdb_id": 72710,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "c30486eb-ab6b-4e36-ac18-081d8181c314"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "c670cae9-c3fc-4ab4-ac22-296574188d55"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "c6ba7def-f60b-4115-a9e3-0ebb83d767e1"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "c867c35e-51a9-4d1f-ab3d-8c6b77b7195b"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "c93b2531-7028-43e4-8c92-56cd638397ff"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "cbb4bbe3-cef9-4ff6-9f4b-1dd2324d9f84"
+    },
+    {
+      "show": "Night Has Come",
+      "show_tmdb_id": 229915,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "cc57e678-f34e-45a6-ad8a-e68e83fc3f41"
+    },
+    {
+      "show": "The Continental: From the World of John Wick",
+      "show_tmdb_id": 72710,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "cca512ae-3f98-4b67-b4e4-1b08864d23b8"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 7,
+      "name": "Episode 7 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "cd7151b0-fb00-4a6b-84a7-240b480752fb"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 25,
+      "name": "Episode 25",
+      "episode_tmdb_id": 0,
+      "episode_id": "cee90e74-9def-44aa-8658-950b52dc795d"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 0,
+      "episode_id": "cf324941-831c-44cb-8ce4-b1a1c14464d5"
+    },
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "cf45558c-70f3-448b-8840-9969a00aae74"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 23,
+      "name": "Episode 23",
+      "episode_tmdb_id": 0,
+      "episode_id": "d21efa69-54cf-4ea4-9edc-7623cf1f054b"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14",
+      "episode_tmdb_id": 0,
+      "episode_id": "d228ff20-1894-409f-8d4e-68786a83d52a"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "d299822e-41cb-4d96-964d-79e6379cc61e"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 16,
+      "name": "Episode 16 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "d2db815b-2981-4209-8777-baeeca8e7fd6"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "d30f78e9-62da-4cc1-b728-a2fba62ff052"
+    },
+    {
+      "show": "Of Kings and Prophets",
+      "show_tmdb_id": 65814,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9 Final",
+      "episode_tmdb_id": 0,
+      "episode_id": "d3f03619-5ddb-460e-892e-e66841a86fb6"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "d43d1b1d-93f9-4d60-bd6c-4c7e914b3fce"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "d53f942f-695d-4d78-8764-46fb3e62cdd5"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 2,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "d57fd6f6-53d4-49fe-a014-87f031da3469"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "d74035ef-00b2-44bc-a0a1-fed14d189ca2"
+    },
+    {
+      "show": "The Ex-Wife",
+      "show_tmdb_id": 212196,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "dafe4e23-9cfd-42e9-92a2-12b8621b3f7a"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 26,
+      "name": "Episode 26",
+      "episode_tmdb_id": 0,
+      "episode_id": "dd8ed210-b4cf-4e77-af95-28c0dafc6ed9"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "df8a10d8-dba8-4efb-b777-d93676fae119"
+    },
+    {
+      "show": "Night Has Come",
+      "show_tmdb_id": 229915,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "e1425a33-e2ed-4b97-894a-fc2c00eb141f"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 2,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "e25c9475-6d1b-4fe1-9522-86a301b0f580"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "e2a58e52-e115-43bd-a44b-78e03af2e346"
+    },
+    {
+      "show": "Berlin",
+      "show_tmdb_id": 146176,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "e2a672d1-71d8-4c04-b4d9-263fb50dd16c"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 0,
+      "episode_id": "e4236c9a-f4b9-494a-a156-10a2da098da0"
+    },
+    {
+      "show": "The Ex-Wife",
+      "show_tmdb_id": 212196,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "e578d8ba-ca1e-4435-adc9-2b9842156c00"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "e7c7db7a-f5ca-4111-a61b-1845794b3218"
+    },
+    {
+      "show": "The Enemy Within",
+      "show_tmdb_id": 81946,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "e912ca7b-9e6f-4af0-ad43-09e607ffe549"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "ea6acf33-78f6-4213-827c-9ee10890fc50"
+    },
+    {
+      "show": "Strong Woman Do Bong-Soon",
+      "show_tmdb_id": 68814,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "eaea3257-d1a2-4e94-b19b-5e33e2a7de21"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "eb7092d0-5593-4ec1-ac54-ef8626978761"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 6,
+      "name": "Episode 6",
+      "episode_tmdb_id": 0,
+      "episode_id": "ebabd65b-323f-4b77-a5cf-1a1f2ed49f1a"
+    },
+    {
+      "show": "ONE PIECE",
+      "show_tmdb_id": 111110,
+      "season": 2,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "ebf8a66b-e2c9-49b8-9c66-43a5c7e76f80"
+    },
+    {
+      "show": "The Continental: From the World of John Wick",
+      "show_tmdb_id": 72710,
+      "season": 1,
+      "episode": 5,
+      "name": "Episode 5",
+      "episode_tmdb_id": 0,
+      "episode_id": "ecff626d-c464-4638-858d-462501773146"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 20,
+      "name": "Episode 20",
+      "episode_tmdb_id": 0,
+      "episode_id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d"
+    },
+    {
+      "show": "Beauty in Black",
+      "show_tmdb_id": 246246,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 0,
+      "episode_id": "f026d2c7-25d9-4d90-acbe-b379985692fe"
+    },
+    {
+      "show": "Squid Game",
+      "show_tmdb_id": 93405,
+      "season": 3,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "f1e81504-fa73-4f39-9914-0b96bc7d4dd1"
+    },
+    {
+      "show": "Fatal Seduction",
+      "show_tmdb_id": 227975,
+      "season": 1,
+      "episode": 8,
+      "name": "Episode 8",
+      "episode_tmdb_id": 0,
+      "episode_id": "f23660f5-45f9-4ed2-8ecc-69431292e409"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 0,
+      "episode_id": "f2cdc753-7191-484b-b634-e5c327c11e29"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 7,
+      "name": "Episode 7",
+      "episode_tmdb_id": 0,
+      "episode_id": "f2f15c03-f671-4d02-ac3e-4185737c0801"
+    },
+    {
+      "show": "The Assassin",
+      "show_tmdb_id": 262352,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "f533f02f-af07-47dc-8cad-0c9d38738599"
+    },
+    {
+      "show": "Bad Influencer",
+      "show_tmdb_id": 302854,
+      "season": 1,
+      "episode": 2,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "f6547319-10e3-40c8-b79e-1bfd57098ad9"
+    },
+    {
+      "show": "Unspeakable Sins",
+      "show_tmdb_id": 290276,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "f85d47da-c5af-4fb8-a25c-d4283c07223c"
+    },
+    {
+      "show": "Sex/Life",
+      "show_tmdb_id": 126280,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "f96f3e17-6588-4929-98d9-b52fd310f8ac"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 3,
+      "name": "Episode 3",
+      "episode_tmdb_id": 0,
+      "episode_id": "fb3dba1a-cec8-43d0-9e7a-bc28b7b0daff"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 0,
+      "episode_id": "fbcd013b-473f-4788-956b-4edfab71ff5c"
+    },
+    {
+      "show": "Bon Appétit, Your Majesty",
+      "show_tmdb_id": 280945,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 0,
+      "episode_id": "ff6c47fe-f6f4-491c-9f02-ed88c5c68645"
+    },
+    {
+      "show": "Lost in Love",
+      "show_tmdb_id": 238711,
+      "season": 1,
+      "episode": 18,
+      "name": "Episode 18",
+      "episode_tmdb_id": 0,
+      "episode_id": "ffecf83c-cf61-46a7-86ee-62af3fe277ff"
+    }
+  ],
+  "identical_embed_download": [
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 3,
+      "name": "The Queen's Justice",
+      "episode_tmdb_id": 1336115,
+      "episode_id": "001f9f5e-454f-45d5-be9b-575fb3249cd3"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 4,
+      "name": "The Last of the Starks",
+      "episode_tmdb_id": 1551828,
+      "episode_id": "005d915f-e5ed-468b-b820-10999f3b46c6"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 5,
+      "episode": 9,
+      "name": "The Dance of Dragons",
+      "episode_tmdb_id": 1054979,
+      "episode_id": "02488c0e-f7ed-4ef0-81d2-5bb0f3d8cab6"
+    },
+    {
+      "show": "Shooter",
+      "show_tmdb_id": 66857,
+      "season": 2,
+      "episode": 2,
+      "name": "Remember The Alamo",
+      "episode_tmdb_id": 1337505,
+      "episode_id": "09f845c8-4c1d-49ae-afcd-b543bec8a299"
+    },
+    {
+      "show": "The Cleaning Lady",
+      "show_tmdb_id": 125282,
+      "season": 4,
+      "episode": 10,
+      "name": "Queen for a Day",
+      "episode_tmdb_id": 6075354,
+      "episode_id": "0c57334c-9ce9-40e7-85ef-53f77cc5fc7c"
+    },
+    {
+      "show": "Jumong",
+      "show_tmdb_id": 4734,
+      "season": 1,
+      "episode": 28,
+      "name": "Episode 28",
+      "episode_tmdb_id": 342287,
+      "episode_id": "0cb33850-9ada-40d5-9beb-c7ac51c068c1"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 12,
+      "name": "Episode 12",
+      "episode_tmdb_id": 7379610,
+      "episode_id": "0ed6ffb7-d071-4c33-9b5a-a5119b179c97"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 9,
+      "name": "Episode 9",
+      "episode_tmdb_id": 7379604,
+      "episode_id": "19d20327-6758-412e-8d62-b2289b37560a"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 3,
+      "name": "The Orgasm",
+      "episode_tmdb_id": 7061249,
+      "episode_id": "1c613540-e622-4339-be29-ec2fc404a90b"
+    },
+    {
+      "show": "Warrior Baek Dong Soo",
+      "show_tmdb_id": 40016,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 1",
+      "episode_tmdb_id": 870755,
+      "episode_id": "213c53e9-bb46-442f-bdaf-e61d2d101d58"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 3,
+      "name": "The Long Night",
+      "episode_tmdb_id": 1551827,
+      "episode_id": "21599f87-5822-4002-8d65-de0872fe16eb"
+    },
+    {
+      "show": "Messiah",
+      "show_tmdb_id": 81292,
+      "season": 1,
+      "episode": 9,
+      "name": "God Is Greater",
+      "episode_tmdb_id": 2004524,
+      "episode_id": "2820ba8c-7c60-4ed5-9b39-9afbc757afcb"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 6,
+      "name": "The Iron Throne",
+      "episode_tmdb_id": 1551830,
+      "episode_id": "28ab786a-9f75-48b4-8b92-38a6d97c3ff7"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 5,
+      "name": "The Bells",
+      "episode_tmdb_id": 1551829,
+      "episode_id": "2caa8627-d8ce-4cb4-b4ad-bd986837a10a"
+    },
+    {
+      "show": "Master of the House",
+      "show_tmdb_id": 250850,
+      "season": 1,
+      "episode": 4,
+      "name": "Death End",
+      "episode_tmdb_id": 5482574,
+      "episode_id": "2f3361fc-d509-4f82-8a2e-60e6edefbaeb"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 10,
+      "name": "The Winds of Winter",
+      "episode_tmdb_id": 1187405,
+      "episode_id": "3383ea90-9dd4-4868-a468-d38882aa4a86"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 5,
+      "name": "Thwack",
+      "episode_tmdb_id": 386801,
+      "episode_id": "3484da8b-f8ad-48d5-9cba-e5856450b874"
+    },
+    {
+      "show": "Prison Break",
+      "show_tmdb_id": 2288,
+      "season": 2,
+      "episode": 16,
+      "name": "Chicago",
+      "episode_tmdb_id": 168294,
+      "episode_id": "39262393-d631-4d95-8f25-30df5f100a6e"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 1,
+      "name": "The Deal",
+      "episode_tmdb_id": 7061243,
+      "episode_id": "3b727d3c-aa5b-4509-87ca-dffe76b76920"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 7,
+      "name": "The Faceoff",
+      "episode_tmdb_id": 7061254,
+      "episode_id": "3dd2575a-1edf-441a-a9c2-03bf18e54e45"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 21,
+      "name": "Episode 21",
+      "episode_tmdb_id": 7379619,
+      "episode_id": "3ddc622c-514a-4732-ba77-f2c7bc46de1e"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 5,
+      "episode": 6,
+      "name": "Unbowed, Unbent, Unbroken",
+      "episode_tmdb_id": 1051287,
+      "episode_id": "3f2a1825-69dd-468a-ae9b-06a789d5b7a7"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 4,
+      "name": "Book of the Stranger",
+      "episode_tmdb_id": 1186953,
+      "episode_id": "4587b151-7a5e-4792-be60-09e22dd75b0e"
+    },
+    {
+      "show": "Deputy",
+      "show_tmdb_id": 89498,
+      "season": 1,
+      "episode": 11,
+      "name": "10-8 Paperwork",
+      "episode_tmdb_id": 2181704,
+      "episode_id": "46f264ff-f12c-401c-b168-a2a5391600dc"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 11,
+      "name": "Episode 11",
+      "episode_tmdb_id": 7379609,
+      "episode_id": "4b73ae7f-516b-4466-b6a9-6315464da803"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 1,
+      "name": "Dragonstone",
+      "episode_tmdb_id": 1233022,
+      "episode_id": "4c7c972a-8c54-4155-a205-cf91b69372f9"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 2,
+      "name": "Crackle",
+      "episode_tmdb_id": 386791,
+      "episode_id": "505cb9c5-bd69-4fc1-a4de-b6bd83f805dc"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 11,
+      "name": "Splash",
+      "episode_tmdb_id": 386797,
+      "episode_id": "5b4afbc8-788b-43ff-880a-7a62e00abcb6"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 7,
+      "name": "The Broken Man",
+      "episode_tmdb_id": 1186956,
+      "episode_id": "5c38818e-c5ac-44de-90f6-a6ffa61620aa"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 3,
+      "name": "Oathbreaker",
+      "episode_tmdb_id": 1186952,
+      "episode_id": "5c3f2f86-4ee7-4479-becf-960ada67d3d9"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 5,
+      "name": "The Cold Turkey",
+      "episode_tmdb_id": 7061251,
+      "episode_id": "5de4a77a-0310-46f8-98d7-19a5d94bb060"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 4,
+      "name": "Bang",
+      "episode_tmdb_id": 386792,
+      "episode_id": "5fb10300-1148-4a85-8eab-2de887f7e302"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 8,
+      "name": "No One",
+      "episode_tmdb_id": 1187403,
+      "episode_id": "60bc1ad8-67b0-402c-b98c-adf8b40408ca"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 4,
+      "name": "The Breakup",
+      "episode_tmdb_id": 7061250,
+      "episode_id": "64c2c3ef-7886-43ea-b272-4ac220cdbd39"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 5,
+      "episode": 10,
+      "name": "Mother's Mercy",
+      "episode_tmdb_id": 1159054,
+      "episode_id": "681a91b2-7251-4949-ad12-e818683fa26c"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 4,
+      "name": "The Spoils of War",
+      "episode_tmdb_id": 1340524,
+      "episode_id": "6a810318-a17e-4db3-be1a-8ffd8608ddd4"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 7,
+      "name": "The Dragon and the Wolf",
+      "episode_tmdb_id": 1340528,
+      "episode_id": "6b9cc6ff-30c5-4f9b-aa68-07384a625027"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 17,
+      "name": "Episode 17",
+      "episode_tmdb_id": 7379615,
+      "episode_id": "6c6c2aab-3542-4e7f-862d-c136ea4563b2"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 6,
+      "name": "Beyond the Wall",
+      "episode_tmdb_id": 1340527,
+      "episode_id": "6d91a198-8dee-4998-b487-09368bfeae93"
+    },
+    {
+      "show": "The Master of the House",
+      "show_tmdb_id": 134512,
+      "season": 1,
+      "episode": 4,
+      "name": "Episode 4",
+      "episode_tmdb_id": 3710581,
+      "episode_id": "6e875fb5-7874-4e9f-b5e6-2b01c1e9e743"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 3,
+      "name": "Ka-Blam",
+      "episode_tmdb_id": 386790,
+      "episode_id": "6ff75d85-2885-4ef3-ac28-9b2a66ff4a91"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 5,
+      "episode": 8,
+      "name": "Hardhome",
+      "episode_tmdb_id": 1070282,
+      "episode_id": "7beebd34-a9e3-4aef-9fb0-5cd78cc892bb"
+    },
+    {
+      "show": "The Cleaning Lady",
+      "show_tmdb_id": 125282,
+      "season": 2,
+      "episode": 5,
+      "name": "The Brit",
+      "episode_tmdb_id": 3989205,
+      "episode_id": "7e25221a-207c-4d0e-ae83-8e8dc250dc3e"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 19,
+      "name": "Episode 19",
+      "episode_tmdb_id": 7379617,
+      "episode_id": "7f7bfc12-32d2-4c04-9454-8c17b7ada10c"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 5,
+      "name": "Eastwatch",
+      "episode_tmdb_id": 1340526,
+      "episode_id": "8395d839-9ac1-4d88-b8d2-d0ee004839c2"
+    },
+    {
+      "show": "Pinocchio",
+      "show_tmdb_id": 61611,
+      "season": 1,
+      "episode": 11,
+      "name": "A Midsummer Night's Dream",
+      "episode_tmdb_id": 1031511,
+      "episode_id": "86b5196c-f5b8-4c0e-b0ac-f4b399f9a1b0"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 2,
+      "name": "Home",
+      "episode_tmdb_id": 1187406,
+      "episode_id": "8db28fab-fda8-4847-80ce-ce8c0a11a4e9"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 15,
+      "name": "Episode 15",
+      "episode_tmdb_id": 7379613,
+      "episode_id": "9332c867-dd40-4657-8233-bd95d5430e49"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 8,
+      "name": "The Line Change",
+      "episode_tmdb_id": 7061255,
+      "episode_id": "968a5cb9-e2a2-4002-966f-f1e506da3436"
+    },
+    {
+      "show": "The Cleaning Lady",
+      "show_tmdb_id": 125282,
+      "season": 4,
+      "episode": 9,
+      "name": "Hearts on Fire",
+      "episode_tmdb_id": 6075353,
+      "episode_id": "9726653c-f7fd-449f-8774-78cced358360"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 22,
+      "name": "Episode 22",
+      "episode_tmdb_id": 7379620,
+      "episode_id": "99d334c8-1cc3-4acf-b637-93f99c42f989"
+    },
+    {
+      "show": "The Cleaning Lady",
+      "show_tmdb_id": 125282,
+      "season": 4,
+      "episode": 7,
+      "name": "Keep the Family Close",
+      "episode_tmdb_id": 6075351,
+      "episode_id": "9aef4a1f-bae4-43db-9ad8-fd58e902fb69"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 6,
+      "name": "Blood of My Blood",
+      "episode_tmdb_id": 1186955,
+      "episode_id": "9af09e10-5618-4276-9bfe-5b865dc82de7"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 5,
+      "name": "The Door",
+      "episode_tmdb_id": 1186954,
+      "episode_id": "9fec49ff-4013-4de3-a4bf-eeb5b9b468e1"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 7,
+      "name": "Thrack, Splat, Sizzle",
+      "episode_tmdb_id": 386795,
+      "episode_id": "a535f13b-e3b1-4dad-b402-8ce00a046960"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 1,
+      "name": "The Red Woman",
+      "episode_tmdb_id": 1156503,
+      "episode_id": "af0a9652-da42-41ed-8618-292fef25a61f"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 6,
+      "name": "Sploosh",
+      "episode_tmdb_id": 386799,
+      "episode_id": "b32cecee-fb0b-4314-9cfe-559b9c96f27f"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 2,
+      "name": "A Knight of the Seven Kingdoms",
+      "episode_tmdb_id": 1551826,
+      "episode_id": "b6735c84-d814-43fe-843c-643a42c30164"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 13,
+      "name": "Episode 13",
+      "episode_tmdb_id": 7379611,
+      "episode_id": "b79a720d-a31b-4861-be2f-7e5dd216f87e"
+    },
+    {
+      "show": "Shooter",
+      "show_tmdb_id": 66857,
+      "season": 3,
+      "episode": 10,
+      "name": "Orientation Day",
+      "episode_tmdb_id": 1513427,
+      "episode_id": "ba8d3462-bb80-463a-b2eb-0ee9b047a60c"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 9,
+      "name": "Seep",
+      "episode_tmdb_id": 386793,
+      "episode_id": "be4041bd-659a-4707-bedb-419c7674e3d1"
+    },
+    {
+      "show": "Deputy",
+      "show_tmdb_id": 89498,
+      "season": 1,
+      "episode": 12,
+      "name": "10-8 Agency",
+      "episode_tmdb_id": 2195405,
+      "episode_id": "c2daedd4-c098-4b76-b652-e910f9912ff4"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 10,
+      "name": "Snap",
+      "episode_tmdb_id": 386796,
+      "episode_id": "c5f46b82-66e5-453a-a0fc-08ab3d7818b5"
+    },
+    {
+      "show": "Sean Combs: The Reckoning",
+      "show_tmdb_id": 255251,
+      "season": 1,
+      "episode": 4,
+      "name": "Blink Again",
+      "episode_tmdb_id": 6717107,
+      "episode_id": "c733fc1b-d67b-4422-8405-f35d0d083bbb"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 8,
+      "episode": 1,
+      "name": "Winterfell",
+      "episode_tmdb_id": 1551825,
+      "episode_id": "c8e88b76-af71-4194-9f39-96cdafd3ec32"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 10,
+      "name": "Episode 10",
+      "episode_tmdb_id": 7379607,
+      "episode_id": "ca9497d9-8362-41c8-af1a-4a8b440825a4"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 14,
+      "name": "Episode 14",
+      "episode_tmdb_id": 7379612,
+      "episode_id": "cca70739-7d47-40a3-829e-c105724ec3e8"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 5,
+      "episode": 7,
+      "name": "The Gift",
+      "episode_tmdb_id": 1051288,
+      "episode_id": "d21aa39a-9575-4e2d-a0a1-04cab38bbe30"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 6,
+      "episode": 9,
+      "name": "Battle of the Bastards",
+      "episode_tmdb_id": 1187404,
+      "episode_id": "dbc9557a-b029-4912-b11d-c953db091c08"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 20,
+      "name": "Episode 20",
+      "episode_tmdb_id": 7379618,
+      "episode_id": "dd9dec14-4686-4aa7-855e-4cd68563fbc6"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 18,
+      "name": "Episode 18",
+      "episode_tmdb_id": 7379616,
+      "episode_id": "df1f1bfe-d837-467c-acc8-548b9d98ea65"
+    },
+    {
+      "show": "Jumong",
+      "show_tmdb_id": 4734,
+      "season": 1,
+      "episode": 29,
+      "name": "Episode 29",
+      "episode_tmdb_id": 342289,
+      "episode_id": "e437ff9e-caba-4248-adf1-c436f1a5f6b6"
+    },
+    {
+      "show": "Game of Thrones",
+      "show_tmdb_id": 1399,
+      "season": 7,
+      "episode": 2,
+      "name": "Stormborn",
+      "episode_tmdb_id": 1336114,
+      "episode_id": "ee46823e-80f8-454f-a270-981fb2e6a1f8"
+    },
+    {
+      "show": "Harper's Island",
+      "show_tmdb_id": 7354,
+      "season": 1,
+      "episode": 8,
+      "name": "Gurgle",
+      "episode_tmdb_id": 386794,
+      "episode_id": "eed79b20-1196-4a9a-8f43-5cdf160b2a21"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 2,
+      "name": "The Practice",
+      "episode_tmdb_id": 7061247,
+      "episode_id": "f4589352-d76d-4161-9a9f-4bbbb9f25970"
+    },
+    {
+      "show": "The Polygamist",
+      "show_tmdb_id": 322430,
+      "season": 1,
+      "episode": 16,
+      "name": "Episode 16",
+      "episode_tmdb_id": 7379614,
+      "episode_id": "f8905abc-1178-4f4f-bb6d-5ac013f4dd94"
+    },
+    {
+      "show": "The Penguin",
+      "show_tmdb_id": 194764,
+      "season": 1,
+      "episode": 8,
+      "name": "A Great or Little Thing",
+      "episode_tmdb_id": 5514597,
+      "episode_id": "fac82a71-e279-4aaa-a42c-b7224855bf68"
+    },
+    {
+      "show": "Off Campus",
+      "show_tmdb_id": 273240,
+      "season": 1,
+      "episode": 6,
+      "name": "The Breakaway",
+      "episode_tmdb_id": 7061253,
+      "episode_id": "fceaceed-7264-4567-97fb-f443fb2d5566"
+    }
+  ],
+  "invalid_embed_url": [
+    {
+      "show": "Lioness",
+      "show_tmdb_id": 113962,
+      "season": 1,
+      "episode": 1,
+      "name": "Episode 2",
+      "episode_tmdb_id": 0,
+      "episode_id": "2d0eadf0-8541-4ba2-8ca6-662dc0afec7f"
+    }
+  ],
+  "duplicate_embed_groups": [
+    {
+      "reference": "SHARED_URL_1",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Unspeakable Sins",
+          "show_tmdb_id": 290276,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 0,
+          "episode_id": "018a4831-47cd-4972-8249-18a3822f15b3"
+        },
+        {
+          "show": "Unspeakable",
+          "show_tmdb_id": 85647,
+          "season": 1,
+          "episode": 4,
+          "name": "Unsafe (1985 - 1988)",
+          "episode_tmdb_id": 1689240,
+          "episode_id": "8ce02b0f-38f0-4217-bcaf-e7c106a706bb"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_2",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Jumong",
+          "show_tmdb_id": 4734,
+          "season": 1,
+          "episode": 31,
+          "name": "Episode 31",
+          "episode_tmdb_id": 342291,
+          "episode_id": "03caf44a-682b-4227-83b8-eb0367d23c49"
+        },
+        {
+          "show": "Jumong",
+          "show_tmdb_id": 4734,
+          "season": 1,
+          "episode": 30,
+          "name": "Episode 30",
+          "episode_tmdb_id": 342290,
+          "episode_id": "a3754586-7353-4fa2-866f-3a40f8d1ffc2"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_3",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 6552003,
+          "episode_id": "043d154c-d926-4383-8bf8-fa507ef1bfe6"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 3585037,
+          "episode_id": "64f4539c-5834-491f-9ec7-b6af2622b275"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_4",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 8,
+          "name": "Episode 8",
+          "episode_tmdb_id": 3064442,
+          "episode_id": "0512c660-6e92-4d68-be66-78d572165b01"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 8,
+          "name": "Episode 8",
+          "episode_tmdb_id": 0,
+          "episode_id": "71461291-00d6-42c5-b16f-2d0a1313c252"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_5",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 3238014,
+          "episode_id": "07aaefb7-0a69-4655-a7d7-c8105d968c81"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 0,
+          "episode_id": "d43d1b1d-93f9-4d60-bd6c-4c7e914b3fce"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_6",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 2,
+          "name": "The Offer",
+          "episode_tmdb_id": 5482570,
+          "episode_id": "081d5e6d-e419-4f46-9a54-75ae186f3bf3"
+        },
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 3710579,
+          "episode_id": "43dda7c7-3da9-4371-9331-6db508a7955b"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_7",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 18,
+          "name": "Episode 18",
+          "episode_tmdb_id": 3064452,
+          "episode_id": "087323df-1db0-444f-9a32-2f5ffe2bd31a"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 18,
+          "name": "Episode 18",
+          "episode_tmdb_id": 0,
+          "episode_id": "ffecf83c-cf61-46a7-86ee-62af3fe277ff"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_8",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Death's Game",
+          "show_tmdb_id": 218230,
+          "season": 1,
+          "episode": 2,
+          "name": "The Reason You're Going to Hell",
+          "episode_tmdb_id": 4204745,
+          "episode_id": "0a14e028-7b0d-4420-b518-4a6ff525e31a"
+        },
+        {
+          "show": "Death Game",
+          "show_tmdb_id": 102471,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 3090400,
+          "episode_id": "30b7fed1-407d-4d48-82e4-5a4ee6796906"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_9",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 13,
+          "name": "Episode 13",
+          "episode_tmdb_id": 0,
+          "episode_id": "0bed15ad-9e90-4180-818e-f4836bb265af"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 13,
+          "name": "Episode 13",
+          "episode_tmdb_id": 3064447,
+          "episode_id": "772f9539-ccd5-4327-ade3-2c71cfafca6f"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_10",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 2,
+          "name": "Pehchan Kaun",
+          "episode_tmdb_id": 5427528,
+          "episode_id": "0f032bf0-d5e2-4093-9f74-88b46166ea3a"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 2,
+          "name": "Tick Tick Boom",
+          "episode_tmdb_id": 6732492,
+          "episode_id": "477fa518-5195-48bf-84fe-41a8055e0f60"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_11",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 5,
+          "name": "Bound By Blood",
+          "episode_tmdb_id": 6732495,
+          "episode_id": "1c6affe0-77bc-4881-8877-21dc88ad7899"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 5,
+          "name": "Pakda Pakdi",
+          "episode_tmdb_id": 5470258,
+          "episode_id": "3f64eac0-ffae-4ecd-97ce-2b01128d4065"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_12",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 9,
+          "name": "Episode 9",
+          "episode_tmdb_id": 0,
+          "episode_id": "1ccaa97e-37cc-4c39-992c-ac2ee579c66f"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 9,
+          "name": "Episode 9",
+          "episode_tmdb_id": 3064443,
+          "episode_id": "d46e2e60-190e-47ab-b4e1-94e3b5b6a5a4"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_13",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 12,
+          "name": "Episode 12",
+          "episode_tmdb_id": 3064446,
+          "episode_id": "1e724646-5005-4c9e-ac52-1da650633890"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 12,
+          "name": "Episode 12",
+          "episode_tmdb_id": 0,
+          "episode_id": "960a7343-13bf-4c44-a477-635fa8acd6b0"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_14",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 21,
+          "name": "Episode 21",
+          "episode_tmdb_id": 0,
+          "episode_id": "200b370b-efe9-4022-b034-eee4b8607a72"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 21,
+          "name": "Episode 21",
+          "episode_tmdb_id": 0,
+          "episode_id": "2be26373-2a99-4c88-ae4b-950b9713e258"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_15",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 9,
+          "name": "Episode 9",
+          "episode_tmdb_id": 3585050,
+          "episode_id": "22ad3604-cfe8-4c03-ae5b-2375d6fd2fcd"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 9,
+          "name": "Episode 9",
+          "episode_tmdb_id": 6552007,
+          "episode_id": "db192ada-c40a-45fe-8eaf-5738f0fe19e0"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_16",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 19,
+          "name": "Episode 19",
+          "episode_tmdb_id": 0,
+          "episode_id": "24cbd027-4681-416d-b6a7-7f3d5d2a086b"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 19,
+          "name": "Episode 19",
+          "episode_tmdb_id": 3064453,
+          "episode_id": "8d8aa769-483e-4f0b-8184-e0d26f3aee17"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_17",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 3585048,
+          "episode_id": "2545231d-cc29-4bd8-b4b4-5cde3e649ec3"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 6552005,
+          "episode_id": "ad400c43-00cf-4d13-9b36-2bce42f3b6a4"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_18",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 3710583,
+          "episode_id": "25943737-e9bb-4e58-8de5-80cb234696bd"
+        },
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 6,
+          "name": "Rebellion",
+          "episode_tmdb_id": 5482577,
+          "episode_id": "7fb58499-1337-49e3-a7c0-b3498fa758a2"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_19",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Vikings",
+          "show_tmdb_id": 44217,
+          "season": 3,
+          "episode": 3,
+          "name": "Warrior's Fate",
+          "episode_tmdb_id": 1043610,
+          "episode_id": "26a7a654-e0b2-48ed-b276-1336c3b3eaab"
+        },
+        {
+          "show": "Vikings",
+          "show_tmdb_id": 44217,
+          "season": 3,
+          "episode": 4,
+          "name": "Scarred",
+          "episode_tmdb_id": 1043611,
+          "episode_id": "88a19319-1f2c-4b42-afc9-e092f5c09dba"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_20",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 12,
+          "name": "Episode 12",
+          "episode_tmdb_id": 3585060,
+          "episode_id": "288362ac-9f6a-4fe7-b48b-cac6ec3a7b23"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 12,
+          "name": "Episode 12",
+          "episode_tmdb_id": 6552010,
+          "episode_id": "b8cffe16-b8c3-4feb-a683-5d2510744e65"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_21",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Death's Game",
+          "show_tmdb_id": 218230,
+          "season": 1,
+          "episode": 4,
+          "name": "The Reason You're Afraid of Death",
+          "episode_tmdb_id": 4204747,
+          "episode_id": "28837c9c-3f54-4757-ac4d-3fa0a98d4092"
+        },
+        {
+          "show": "Death Game",
+          "show_tmdb_id": 102471,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 3092617,
+          "episode_id": "53c9f3d0-2d27-4ec0-9f02-02b4b2830481"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_22",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 11,
+          "name": "Episode 11",
+          "episode_tmdb_id": 0,
+          "episode_id": "2adb7fba-706d-4acf-a3ce-39de30a3563b"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 11,
+          "name": "Episode 11",
+          "episode_tmdb_id": 3064445,
+          "episode_id": "d9ae302f-1a45-49dd-8a1b-66672b6d7cda"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_23",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 6552002,
+          "episode_id": "2d76f355-7281-451a-b7ea-27923e61a24a"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 3585035,
+          "episode_id": "38ebd8d6-aa2b-4623-bd02-0eba09eb8f26"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_24",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 4,
+          "name": "Death End",
+          "episode_tmdb_id": 5482574,
+          "episode_id": "2f3361fc-d509-4f82-8a2e-60e6edefbaeb"
+        },
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 3710581,
+          "episode_id": "6e875fb5-7874-4e9f-b5e6-2b01c1e9e743"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_25",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 1,
+          "name": "Outlaw In-Law",
+          "episode_tmdb_id": 6732483,
+          "episode_id": "3449514a-92ec-4ebb-a825-40e7fd98c306"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 1,
+          "name": "Karan Ya Arjun",
+          "episode_tmdb_id": 5405526,
+          "episode_id": "c5cb09e2-738c-4a7e-8aa7-bbed902dc02e"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_26",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 17,
+          "name": "Episode 17",
+          "episode_tmdb_id": 0,
+          "episode_id": "37e1a660-28ad-4b1f-af95-cd0a77ba7aa7"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 17,
+          "name": "Episode 17",
+          "episode_tmdb_id": 3064451,
+          "episode_id": "559f8076-2d60-418f-bb07-1409fbdd44b3"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_27",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 20,
+          "name": "Episode 20",
+          "episode_tmdb_id": 3064454,
+          "episode_id": "3a1c0931-e487-4f98-87ad-f0194e5e4046"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 20,
+          "name": "Episode 20",
+          "episode_tmdb_id": 0,
+          "episode_id": "706cd37c-1976-4016-aead-ac1bb56fdf3e"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 20,
+          "name": "Episode 20",
+          "episode_tmdb_id": 0,
+          "episode_id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_28",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 3710582,
+          "episode_id": "419fe2a7-626e-42ee-bf6b-a60652518834"
+        },
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 5,
+          "name": "Retribution",
+          "episode_tmdb_id": 5482575,
+          "episode_id": "b1fda956-7774-4f42-b1e0-eeca7b47c9ba"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_29",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 0,
+          "episode_id": "41bcd8f1-5e8f-41cc-b337-b077ff699ba0"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 4,
+          "name": "Episode 4",
+          "episode_tmdb_id": 3064438,
+          "episode_id": "4ff56dcd-143b-4b3a-aaf6-44e336fca101"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_30",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 0,
+          "episode_id": "44008bcf-583a-4212-99d8-27c32a534251"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 3064439,
+          "episode_id": "bf27cd8c-c95e-4c79-8965-485ba8302513"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_31",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 10,
+          "name": "Episode 10",
+          "episode_tmdb_id": 6552008,
+          "episode_id": "46b28b03-e6d9-4bfb-b053-fe162f8d8cec"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 10,
+          "name": "Episode 10",
+          "episode_tmdb_id": 3585057,
+          "episode_id": "4cad26b7-2cd1-4290-bd8a-90e39dd87b55"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_32",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Fatal Seduction",
+          "show_tmdb_id": 227975,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 0,
+          "episode_id": "4944fea1-0dd3-43fe-abdf-e2634d06a3d6"
+        },
+        {
+          "show": "Fatal Seduction",
+          "show_tmdb_id": 227975,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 0,
+          "episode_id": "53fbb4bb-6196-464d-8f2b-30a696d663a7"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_33",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 28,
+          "name": "Episode 28",
+          "episode_tmdb_id": 0,
+          "episode_id": "49e1d1a8-07b0-4fa1-9a26-530544459787"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 28,
+          "name": "Episode 28",
+          "episode_tmdb_id": 0,
+          "episode_id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_34",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 7,
+          "name": "Bad Cop",
+          "episode_tmdb_id": 5495149,
+          "episode_id": "50190a48-653b-4bb2-b0ab-94cc261c1c03"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 7,
+          "name": "What He Owes",
+          "episode_tmdb_id": 6732497,
+          "episode_id": "6a23f05e-7359-4b54-94d9-e8b98404e613"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_35",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 11,
+          "name": "Episode 11",
+          "episode_tmdb_id": 3585059,
+          "episode_id": "52a1ea53-4fed-48c6-878b-5c15a06b3675"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 11,
+          "name": "Episode 11",
+          "episode_tmdb_id": 6552009,
+          "episode_id": "597c4656-68d0-4d7f-a3d6-de54f07694af"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_36",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 0,
+          "episode_id": "5388fbbd-3498-4067-b0c1-e339986cf984"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 3238016,
+          "episode_id": "b5054672-4ebb-4e92-b9c0-19df178614f6"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_37",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 7,
+          "name": "Master of the House",
+          "episode_tmdb_id": 5482579,
+          "episode_id": "56b60e77-93ca-49cf-95d0-985598c05222"
+        },
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 3710584,
+          "episode_id": "a8116c24-9270-4a1e-a402-4f4ccbe72076"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_38",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Death's Game",
+          "show_tmdb_id": 218230,
+          "season": 1,
+          "episode": 1,
+          "name": "Death",
+          "episode_tmdb_id": 4158363,
+          "episode_id": "5835fe3a-45c5-40b6-8fe5-8ff96ed8069b"
+        },
+        {
+          "show": "Death Game",
+          "show_tmdb_id": 102471,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 2238878,
+          "episode_id": "ea837054-14a3-453f-bf87-9daddc2d0cab"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_39",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 3064436,
+          "episode_id": "5862766d-d9cf-4dc9-9aee-a217347f2d77"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 0,
+          "episode_id": "ea6acf33-78f6-4213-827c-9ee10890fc50"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_40",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 6,
+          "name": "Out Of The Dark",
+          "episode_tmdb_id": 6732496,
+          "episode_id": "59ff2e64-c16c-457a-bff4-299aa47054ea"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 6,
+          "name": "Aamne Samne",
+          "episode_tmdb_id": 5479963,
+          "episode_id": "ce0401b0-e074-4791-bcf0-9a83800a9d55"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_41",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 4,
+          "name": "The Man I Didn’t Know",
+          "episode_tmdb_id": 6732494,
+          "episode_id": "5ad7a223-48f3-4a76-bc23-39eeb7dfcce8"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 4,
+          "name": "Kazbe Ka Kazba",
+          "episode_tmdb_id": 5454465,
+          "episode_id": "9c6cf442-6733-4d66-96a9-0e97a8b27c3c"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_42",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 6552004,
+          "episode_id": "603a8036-0cdd-4af8-8813-9696e8e42f6d"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 3585047,
+          "episode_id": "75d3bace-526a-4703-817f-afdbf3c50c92"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_43",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 0,
+          "episode_id": "609c29c2-3366-4fb2-adcf-6a8e03b5d526"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 3238015,
+          "episode_id": "b3cd4574-5db8-4bc7-affe-5f99330148ba"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_44",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 10,
+          "name": "Episode 10",
+          "episode_tmdb_id": 3064444,
+          "episode_id": "62d46187-aca3-4874-9f5f-b0094d02da35"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 10,
+          "name": "Episode 10",
+          "episode_tmdb_id": 0,
+          "episode_id": "719142fe-3d09-4768-aa7b-173227860d29"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_45",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 0,
+          "episode_id": "65b0c43e-fd7a-4ce2-8e08-59b96c89a548"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 2403228,
+          "episode_id": "9525d8c9-4999-4ab3-9590-8ce717d959c0"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_46",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 3585029,
+          "episode_id": "6a157b1f-b90f-44c8-a913-3b8410eacfe6"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 6479495,
+          "episode_id": "88ff1be7-afe6-46e2-90ab-99c3124fbba3"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_47",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 3064441,
+          "episode_id": "6d329768-3390-4746-a1d2-1447451db79d"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 0,
+          "episode_id": "b37b995c-8f14-46d5-a74c-81a40b640841"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_48",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 3238026,
+          "episode_id": "7078c256-e549-4528-ba2c-153edb5d03f7"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 2,
+          "name": "Episode 2",
+          "episode_tmdb_id": 0,
+          "episode_id": "f6547319-10e3-40c8-b79e-1bfd57098ad9"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_49",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Jumong",
+          "show_tmdb_id": 4734,
+          "season": 1,
+          "episode": 54,
+          "name": "Episode 54",
+          "episode_tmdb_id": 342317,
+          "episode_id": "76fc2fc9-1983-4d7a-bdb9-03fad02c6ae9"
+        },
+        {
+          "show": "Jumong",
+          "show_tmdb_id": 4734,
+          "season": 1,
+          "episode": 53,
+          "name": "Episode 53",
+          "episode_tmdb_id": 342315,
+          "episode_id": "f75bf0e0-6be7-4e1a-9055-b17908cde330"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_50",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 8,
+          "name": "Episode 8",
+          "episode_tmdb_id": 3585049,
+          "episode_id": "77341f5c-a5ae-402c-9f65-7ca5c46bedb0"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 8,
+          "name": "Episode 8",
+          "episode_tmdb_id": 6552006,
+          "episode_id": "8169c082-58cd-4463-8df0-fdb017a9c07a"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_51",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 6552001,
+          "episode_id": "7b4fcac2-8aa8-40fc-9b3d-89d3c9885f6c"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 3585033,
+          "episode_id": "945281cd-ec16-43fa-9d1b-4f172f0b9459"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_52",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Death's Game",
+          "show_tmdb_id": 218230,
+          "season": 1,
+          "episode": 5,
+          "name": "It Is Impossible to Break Free and Fight Against Death",
+          "episode_tmdb_id": 4204748,
+          "episode_id": "7cd3af0c-60f1-4b2a-b051-6e39543173a9"
+        },
+        {
+          "show": "Death Game",
+          "show_tmdb_id": 102471,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 5",
+          "episode_tmdb_id": 3092620,
+          "episode_id": "a77fc050-bea6-44ed-866f-e038e1e9990a"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_53",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 158808,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 3533303,
+          "episode_id": "81367980-5d30-4208-97c7-bbbea1f82e1e"
+        },
+        {
+          "show": "First Lady",
+          "show_tmdb_id": 299124,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 6479489,
+          "episode_id": "dea5bbe7-1b85-4bd6-ae17-89703f37884b"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_54",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 3238018,
+          "episode_id": "822aaf73-772d-452c-9d5b-08e50cb8b06c"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 7,
+          "name": "Episode 7",
+          "episode_tmdb_id": 0,
+          "episode_id": "eb7092d0-5593-4ec1-ac54-ef8626978761"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_55",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 8,
+          "name": "Aakhiri Chull",
+          "episode_tmdb_id": 5507922,
+          "episode_id": "8b14584d-78c1-4e89-8b47-9194628f6820"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 8,
+          "name": "Full Circle",
+          "episode_tmdb_id": 6732498,
+          "episode_id": "eacd280b-a6d9-43d5-8683-89cb666b2727"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_56",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 0,
+          "episode_id": "8b1d1a42-5679-4899-ad58-f3ee46f67bbe"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 6,
+          "name": "Episode 6",
+          "episode_tmdb_id": 3064440,
+          "episode_id": "8b453fe0-0742-45cb-885d-a86da495c53e"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_57",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Unspeakable Sins",
+          "show_tmdb_id": 290276,
+          "season": 1,
+          "episode": 5,
+          "name": "Episode 6",
+          "episode_tmdb_id": 0,
+          "episode_id": "8e9d5dfb-eec1-4285-a6fd-aec5974748f8"
+        },
+        {
+          "show": "Unspeakable Sins",
+          "show_tmdb_id": 290276,
+          "season": 1,
+          "episode": 6,
+          "name": "False Death",
+          "episode_tmdb_id": 6416201,
+          "episode_id": "aadeb9fd-7734-493b-acb9-c5f1cb026292"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_58",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 256522,
+          "season": 1,
+          "episode": 3,
+          "name": "Chori Chupke",
+          "episode_tmdb_id": 5440216,
+          "episode_id": "915bb8eb-c492-4a9e-9219-effd0b3b2796"
+        },
+        {
+          "show": "Bad Cop",
+          "show_tmdb_id": 307174,
+          "season": 1,
+          "episode": 3,
+          "name": "The Mule",
+          "episode_tmdb_id": 6732493,
+          "episode_id": "b25d07cc-3a1e-4e83-a4a0-f276b8d8086c"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_59",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Master of the House",
+          "show_tmdb_id": 250850,
+          "season": 1,
+          "episode": 3,
+          "name": "Achilles Heel",
+          "episode_tmdb_id": 5482572,
+          "episode_id": "99ea2b0f-e04b-4141-bfef-d81cae409f41"
+        },
+        {
+          "show": "The Master of the House",
+          "show_tmdb_id": 134512,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 3710580,
+          "episode_id": "cfabb364-5027-4735-9250-ea1ec56d94cf"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_60",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 14,
+          "name": "Episode 14",
+          "episode_tmdb_id": 0,
+          "episode_id": "a2ede339-4310-4b38-969e-85f60b41e5f0"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 14,
+          "name": "Episode 14",
+          "episode_tmdb_id": 3064448,
+          "episode_id": "aab706dc-a194-46bc-9b5c-c80db60f4d54"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_61",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 3238010,
+          "episode_id": "a4ded8d0-65c4-4dd9-be2f-62dbfc82c94f"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 0,
+          "episode_id": "df8a10d8-dba8-4efb-b777-d93676fae119"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_62",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 16,
+          "name": "Episode 16",
+          "episode_tmdb_id": 0,
+          "episode_id": "a879cb8f-9d44-47d4-a2fa-56217d85e68d"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 16,
+          "name": "Episode 16",
+          "episode_tmdb_id": 3064450,
+          "episode_id": "c80bf6bf-8672-47b6-a426-e128b6eb3df9"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_63",
+      "different_shows": false,
+      "records": [
+        {
+          "show": "Unspeakable Sins",
+          "show_tmdb_id": 290276,
+          "season": 1,
+          "episode": 9,
+          "name": "Episode 9",
+          "episode_tmdb_id": 0,
+          "episode_id": "a8995a65-3cff-49fa-965a-5e9b85e3af85"
+        },
+        {
+          "show": "Unspeakable Sins",
+          "show_tmdb_id": 290276,
+          "season": 1,
+          "episode": 8,
+          "name": "Episode 8",
+          "episode_tmdb_id": 0,
+          "episode_id": "e7c7db7a-f5ca-4111-a61b-1845794b3218"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_64",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Death's Game",
+          "show_tmdb_id": 218230,
+          "season": 1,
+          "episode": 3,
+          "name": "Death Can't Take Anything Away",
+          "episode_tmdb_id": 4204746,
+          "episode_id": "a8c83262-f637-4502-93e1-7fe664e6b1b6"
+        },
+        {
+          "show": "Death Game",
+          "show_tmdb_id": 102471,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 3092614,
+          "episode_id": "b7666198-6425-4cec-ad3b-25651c9aeb31"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_65",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 15,
+          "name": "Episode 15",
+          "episode_tmdb_id": 0,
+          "episode_id": "ab0fc6c2-21ec-4039-b7f9-b0476c2cf024"
+        },
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 15,
+          "name": "Episode 15",
+          "episode_tmdb_id": 3064449,
+          "episode_id": "d304e1ac-c6c5-4e11-b16c-e2ee1e83a466"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_66",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 302854,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 0,
+          "episode_id": "b7950253-29ea-4b39-911f-c04350487031"
+        },
+        {
+          "show": "Bad Influencer",
+          "show_tmdb_id": 134632,
+          "season": 1,
+          "episode": 1,
+          "name": "Episode 1",
+          "episode_tmdb_id": 3238006,
+          "episode_id": "fa8868ab-f89e-41d0-8474-c1350c4cfe98"
+        }
+      ]
+    },
+    {
+      "reference": "SHARED_URL_67",
+      "different_shows": true,
+      "records": [
+        {
+          "show": "Lost In Love",
+          "show_tmdb_id": 108239,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 3064437,
+          "episode_id": "f05bdb2b-ae34-4c0d-bbcb-80b216326107"
+        },
+        {
+          "show": "Lost in Love",
+          "show_tmdb_id": 238711,
+          "season": 1,
+          "episode": 3,
+          "name": "Episode 3",
+          "episode_tmdb_id": 0,
+          "episode_id": "fb3dba1a-cec8-43d0-9e7a-bc28b7b0daff"
+        }
+      ]
+    }
+  ],
+  "duplicate_episode_number_groups": [
+    [
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 21,
+        "name": "Episode 21",
+        "episode_tmdb_id": 0,
+        "episode_id": "200b370b-efe9-4022-b034-eee4b8607a72"
+      },
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 21,
+        "name": "Episode 21",
+        "episode_tmdb_id": 0,
+        "episode_id": "2be26373-2a99-4c88-ae4b-950b9713e258"
+      }
+    ],
+    [
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 7",
+        "episode_tmdb_id": 0,
+        "episode_id": "28cb6ed8-92c3-4d10-9f09-efa94076d53b"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 2",
+        "episode_tmdb_id": 0,
+        "episode_id": "2d0eadf0-8541-4ba2-8ca6-662dc0afec7f"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 1",
+        "episode_tmdb_id": 0,
+        "episode_id": "4b649ed8-333f-4948-ae6b-86b497c22705"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 3",
+        "episode_tmdb_id": 0,
+        "episode_id": "6df0f5e0-65e8-45bd-95df-0aea88bdd110"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 8 Final",
+        "episode_tmdb_id": 0,
+        "episode_id": "9cedf899-4488-414c-bd5d-69ef162a4119"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 4",
+        "episode_tmdb_id": 0,
+        "episode_id": "b44efc88-d94c-45cb-b450-f0244ac410ba"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 5",
+        "episode_tmdb_id": 0,
+        "episode_id": "c670cae9-c3fc-4ab4-ac22-296574188d55"
+      },
+      {
+        "show": "Lioness",
+        "show_tmdb_id": 113962,
+        "season": 1,
+        "episode": 1,
+        "name": "Episode 6",
+        "episode_tmdb_id": 0,
+        "episode_id": "cf45558c-70f3-448b-8840-9969a00aae74"
+      }
+    ],
+    [
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 28,
+        "name": "Episode 28",
+        "episode_tmdb_id": 0,
+        "episode_id": "49e1d1a8-07b0-4fa1-9a26-530544459787"
+      },
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 28,
+        "name": "Episode 28",
+        "episode_tmdb_id": 0,
+        "episode_id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc"
+      }
+    ],
+    [
+      {
+        "show": "Unspeakable Sins",
+        "show_tmdb_id": 290276,
+        "season": 1,
+        "episode": 5,
+        "name": "Episode 5",
+        "episode_tmdb_id": 0,
+        "episode_id": "4fd389fb-2800-4cba-af17-d0bcbd973f58"
+      },
+      {
+        "show": "Unspeakable Sins",
+        "show_tmdb_id": 290276,
+        "season": 1,
+        "episode": 5,
+        "name": "Episode 6",
+        "episode_tmdb_id": 0,
+        "episode_id": "8e9d5dfb-eec1-4285-a6fd-aec5974748f8"
+      }
+    ],
+    [
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 20,
+        "name": "Episode 20",
+        "episode_tmdb_id": 0,
+        "episode_id": "706cd37c-1976-4016-aead-ac1bb56fdf3e"
+      },
+      {
+        "show": "Lost in Love",
+        "show_tmdb_id": 238711,
+        "season": 1,
+        "episode": 20,
+        "name": "Episode 20",
+        "episode_tmdb_id": 0,
+        "episode_id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d"
+      }
+    ]
+  ]
+}

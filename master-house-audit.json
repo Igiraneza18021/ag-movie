@@ -1,0 +1,122 @@
+[
+  {
+    "id": "081d5e6d-e419-4f46-9a54-75ae186f3bf3",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482570,
+    "season_number": 1,
+    "episode_number": 2,
+    "name": "The Offer",
+    "embed_url": "https://drive.google.com/file/d/1Aesnhc6Aoli7bPiaY_um6RdbF5KsncWI/preview",
+    "download_url": "https://www.mediafire.com/file/e4m01j7j9tcug0x/MASTER_OF_THE_HOUSE_S01E02.mp4/file"
+  },
+  {
+    "id": "99ea2b0f-e04b-4141-bfef-d81cae409f41",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482572,
+    "season_number": 1,
+    "episode_number": 3,
+    "name": "Achilles Heel",
+    "embed_url": "https://drive.google.com/file/d/1zA5gonncR9LkbEIv722jTINx7fv3qtjB/preview",
+    "download_url": "https://www.mediafire.com/file/33qvywf2jxbxx8s/MASTER+OF+THE+HOUSE+S01E03.mp4/file"
+  },
+  {
+    "id": "2f3361fc-d509-4f82-8a2e-60e6edefbaeb",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482574,
+    "season_number": 1,
+    "episode_number": 4,
+    "name": "Death End",
+    "embed_url": "https://www.mediafire.com/file/h8i8o50sn6ya6oq/MASTER+OF+THE+HOUSE+E04.mp4/file",
+    "download_url": "https://www.mediafire.com/file/h8i8o50sn6ya6oq/MASTER+OF+THE+HOUSE+E04.mp4/file"
+  },
+  {
+    "id": "b1fda956-7774-4f42-b1e0-eeca7b47c9ba",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482575,
+    "season_number": 1,
+    "episode_number": 5,
+    "name": "Retribution",
+    "embed_url": "https://drive.google.com/file/d/1Jcw0ffNbfaQ-vtdxOT_RjKdf7FBGpRSb/preview",
+    "download_url": "https://www.mediafire.com/file/ycgor3488d8ee6n/MASTER_OF_THE_HOUSE_E5.mp4/file"
+  },
+  {
+    "id": "7fb58499-1337-49e3-a7c0-b3498fa758a2",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482577,
+    "season_number": 1,
+    "episode_number": 6,
+    "name": "Rebellion",
+    "embed_url": "https://drive.google.com/file/d/1QvL-PpZSHVegU5czoLh7kfIX2Czx0TRw/preview",
+    "download_url": "https://www.mediafire.com/file/v3o8waojqfzkce0/MASTER_OF_THE_HOUSE_E06.mp4/file"
+  },
+  {
+    "id": "56b60e77-93ca-49cf-95d0-985598c05222",
+    "tv_show_id": "1513a3e0-848a-4b0a-9f91-367f9c3b3fa9",
+    "tmdb_id": 5482579,
+    "season_number": 1,
+    "episode_number": 7,
+    "name": "Master of the House",
+    "embed_url": "https://drive.google.com/file/d/1K8CG5evjCfhkSFGjm5nUlblFDEO8I0uz/preview",
+    "download_url": "https://www.mediafire.com/file/8527s3tde17fkfa/MASTER_OF_THE_HOUSE_EP_07_final.mp4/file"
+  },
+  {
+    "id": "43dda7c7-3da9-4371-9331-6db508a7955b",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710579,
+    "season_number": 1,
+    "episode_number": 2,
+    "name": "Episode 2",
+    "embed_url": "https://drive.google.com/file/d/1Aesnhc6Aoli7bPiaY_um6RdbF5KsncWI/preview",
+    "download_url": "https://www.mediafire.com/file/e4m01j7j9tcug0x/MASTER_OF_THE_HOUSE_S01E02.mp4/file"
+  },
+  {
+    "id": "cfabb364-5027-4735-9250-ea1ec56d94cf",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710580,
+    "season_number": 1,
+    "episode_number": 3,
+    "name": "Episode 3",
+    "embed_url": "https://drive.google.com/file/d/1zA5gonncR9LkbEIv722jTINx7fv3qtjB/preview",
+    "download_url": "https://www.mediafire.com/file/33qvywf2jxbxx8s/MASTER+OF+THE+HOUSE+S01E03.mp4/file"
+  },
+  {
+    "id": "6e875fb5-7874-4e9f-b5e6-2b01c1e9e743",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710581,
+    "season_number": 1,
+    "episode_number": 4,
+    "name": "Episode 4",
+    "embed_url": "https://www.mediafire.com/file/h8i8o50sn6ya6oq/MASTER+OF+THE+HOUSE+E04.mp4/file",
+    "download_url": "https://www.mediafire.com/file/h8i8o50sn6ya6oq/MASTER+OF+THE+HOUSE+E04.mp4/file"
+  },
+  {
+    "id": "419fe2a7-626e-42ee-bf6b-a60652518834",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710582,
+    "season_number": 1,
+    "episode_number": 5,
+    "name": "Episode 5",
+    "embed_url": "https://drive.google.com/file/d/1Jcw0ffNbfaQ-vtdxOT_RjKdf7FBGpRSb/preview",
+    "download_url": "https://www.mediafire.com/file/ycgor3488d8ee6n/MASTER_OF_THE_HOUSE_E5.mp4/file"
+  },
+  {
+    "id": "25943737-e9bb-4e58-8de5-80cb234696bd",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710583,
+    "season_number": 1,
+    "episode_number": 6,
+    "name": "Episode 6",
+    "embed_url": "https://drive.google.com/file/d/1QvL-PpZSHVegU5czoLh7kfIX2Czx0TRw/preview",
+    "download_url": "https://www.mediafire.com/file/v3o8waojqfzkce0/MASTER_OF_THE_HOUSE_E06.mp4/file"
+  },
+  {
+    "id": "a8116c24-9270-4a1e-a402-4f4ccbe72076",
+    "tv_show_id": "904b52e3-7028-42a1-b706-c19ceb695ba6",
+    "tmdb_id": 3710584,
+    "season_number": 1,
+    "episode_number": 7,
+    "name": "Episode 7",
+    "embed_url": "https://drive.google.com/file/d/1K8CG5evjCfhkSFGjm5nUlblFDEO8I0uz/preview",
+    "download_url": "https://www.mediafire.com/file/8527s3tde17fkfa/MASTER_OF_THE_HOUSE_EP_07_final.mp4/file"
+  }
+]

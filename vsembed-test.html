@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="googlebot" content="noindex, nofollow">
+    <title>Loading</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=k1" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=k1" />
+    <link rel="shortcut icon" href="/favicon.ico?v=k1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=k1" />
+    <link rel="manifest" href="/site.webmanifest?v=k1" />
+    <style>
+        /* Splash: inline on purpose, it must paint from the first bytes, before main.js, JW or any font. Colours come
+           from brand/web/player/tokens.css at build time (vite.config.js). Geometry mirrors the Starting layer. */
+        html, body { margin: 0; height: 100%; background: #0A0C13; }
+        #vp-splash { position: fixed; inset: 0; z-index: 10; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center;
+            background: #0A0C13; color: #FAFAFA; font: 500 14px/1.4 "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            opacity: 1; transition: opacity .22s ease-out; }
+        #vp-splash[data-out] { opacity: 0; pointer-events: none; }
+        #vp-splash .p { grid-row: 2; position: relative; width: 80px; height: 80px; border-radius: 50%; background: rgb(255 255 255 / .06);
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 8px 32px rgb(0 0 0 / .35); }
+        #vp-splash .r { position: absolute; inset: 0; width: 100%; height: 100%; animation: vp-splash-spin 1.1s linear infinite; }
+        #vp-splash .r circle { fill: none; stroke-width: 6; }
+        #vp-splash .r .t { stroke: rgb(255 255 255 / .16); }
+        #vp-splash .r .a { stroke: #8F69F6; stroke-linecap: round; stroke-dasharray: 30 70; }
+        #vp-splash .m { position: absolute; inset: 25%; }
+        #vp-splash .m svg { display: block; width: 100%; height: 100%; }
+        #vp-splash .m .h { stroke: #FAFAFA; }
+        #vp-splash .m .c { stroke: #8F69F6; }
+        #vp-splash .m .c.f { fill: #8F69F6; }
+        #vp-splash .l { grid-row: 3; align-self: start; margin: 8px 0 0; padding: 3px 10px; }
+        @keyframes vp-splash-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { #vp-splash .r { animation: none; } #vp-splash { transition: none; } }
+    </style>
+  <script type="module" crossorigin src="/assets/index-BVq3m2b1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DdWyN88c.css">
+</head>
+
+<body>
+    <div id="vp-splash" role="status" aria-live="polite">
+        <div class="p" aria-hidden="true">
+            <svg class="r" viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="46" /><circle class="a" cx="50" cy="50" r="46" pathLength="100" /></svg>
+            <div class="m"><svg viewBox="0 0 48 48" aria-hidden="true"> <path class="h" d="M44 24 34 41.32H14L4 24 14 6.68H34Z" fill="none" stroke-width="4" stroke-linejoin="round"/> <path class="c" d="M35 24H44M18.5 33.53 14 41.32M18.5 14.47 14 6.68" fill="none" stroke-width="3" stroke-linecap="round"/> <path class="c f" d="M35 24 18.5 33.53V14.47Z" stroke-width="3" stroke-linejoin="round"/> </svg> </div>
+        </div>
+        <p class="l">Loading…</p>
+    </div>
+</body>
+
+</html>

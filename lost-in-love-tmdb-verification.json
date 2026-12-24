@@ -1,0 +1,621 @@
+{
+  "generated_at": "2026-12-14T21:31:16.013Z",
+  "read_only": true,
+  "source": "The Movie Database API",
+  "tmdb_show_id": 238711,
+  "official_show": {
+    "id": 238711,
+    "name": "Sakla Beni",
+    "original_name": "Sakla Beni",
+    "first_air_date": "2023-11-02",
+    "last_air_date": "2024-05-02",
+    "number_of_seasons": 1,
+    "number_of_episodes": 26,
+    "status": "Ended"
+  },
+  "official_season": {
+    "season_number": 1,
+    "name": "Season 1",
+    "episode_count": 26,
+    "episodes": [
+      {
+        "tmdb_id": 4884983,
+        "season_number": 1,
+        "episode_number": 1,
+        "name": "Episode 1",
+        "air_date": "2023-11-02"
+      },
+      {
+        "tmdb_id": 4885044,
+        "season_number": 1,
+        "episode_number": 2,
+        "name": "Episode 2",
+        "air_date": "2023-11-09"
+      },
+      {
+        "tmdb_id": 4885048,
+        "season_number": 1,
+        "episode_number": 3,
+        "name": "Episode 3",
+        "air_date": "2023-11-16"
+      },
+      {
+        "tmdb_id": 4929980,
+        "season_number": 1,
+        "episode_number": 4,
+        "name": "Episode 4",
+        "air_date": "2023-11-23"
+      },
+      {
+        "tmdb_id": 4929981,
+        "season_number": 1,
+        "episode_number": 5,
+        "name": "Episode 5",
+        "air_date": "2023-11-30"
+      },
+      {
+        "tmdb_id": 4938110,
+        "season_number": 1,
+        "episode_number": 6,
+        "name": "Episode 6",
+        "air_date": "2023-12-07"
+      },
+      {
+        "tmdb_id": 4975623,
+        "season_number": 1,
+        "episode_number": 7,
+        "name": "Episode 7",
+        "air_date": "2023-12-14"
+      },
+      {
+        "tmdb_id": 4975624,
+        "season_number": 1,
+        "episode_number": 8,
+        "name": "Episode 8",
+        "air_date": "2023-12-21"
+      },
+      {
+        "tmdb_id": 4975625,
+        "season_number": 1,
+        "episode_number": 9,
+        "name": "Episode 9",
+        "air_date": "2023-12-28"
+      },
+      {
+        "tmdb_id": 5043341,
+        "season_number": 1,
+        "episode_number": 10,
+        "name": "Episode 10",
+        "air_date": "2024-01-04"
+      },
+      {
+        "tmdb_id": 5043345,
+        "season_number": 1,
+        "episode_number": 11,
+        "name": "Episode 11",
+        "air_date": "2024-01-11"
+      },
+      {
+        "tmdb_id": 5043346,
+        "season_number": 1,
+        "episode_number": 12,
+        "name": "Episode 12",
+        "air_date": "2024-01-18"
+      },
+      {
+        "tmdb_id": 5100768,
+        "season_number": 1,
+        "episode_number": 13,
+        "name": "Episode 13",
+        "air_date": "2024-01-25"
+      },
+      {
+        "tmdb_id": 5100769,
+        "season_number": 1,
+        "episode_number": 14,
+        "name": "Episode 14",
+        "air_date": "2024-02-01"
+      },
+      {
+        "tmdb_id": 5118448,
+        "season_number": 1,
+        "episode_number": 15,
+        "name": "Episode 15",
+        "air_date": "2024-02-08"
+      },
+      {
+        "tmdb_id": 5141712,
+        "season_number": 1,
+        "episode_number": 16,
+        "name": "Episode 16",
+        "air_date": "2024-02-15"
+      },
+      {
+        "tmdb_id": 5153926,
+        "season_number": 1,
+        "episode_number": 17,
+        "name": "Episode 17",
+        "air_date": "2024-02-22"
+      },
+      {
+        "tmdb_id": 5201078,
+        "season_number": 1,
+        "episode_number": 18,
+        "name": "Episode 18",
+        "air_date": "2024-02-29"
+      },
+      {
+        "tmdb_id": 5201079,
+        "season_number": 1,
+        "episode_number": 19,
+        "name": "Episode 19",
+        "air_date": "2024-03-07"
+      },
+      {
+        "tmdb_id": 5211737,
+        "season_number": 1,
+        "episode_number": 20,
+        "name": "Episode 20",
+        "air_date": "2024-03-14"
+      },
+      {
+        "tmdb_id": 5225449,
+        "season_number": 1,
+        "episode_number": 21,
+        "name": "Episode 21",
+        "air_date": "2024-03-21"
+      },
+      {
+        "tmdb_id": 5225454,
+        "season_number": 1,
+        "episode_number": 22,
+        "name": "Episode 22",
+        "air_date": "2024-03-28"
+      },
+      {
+        "tmdb_id": 5251251,
+        "season_number": 1,
+        "episode_number": 23,
+        "name": "Episode 23",
+        "air_date": "2024-04-04"
+      },
+      {
+        "tmdb_id": 5251252,
+        "season_number": 1,
+        "episode_number": 24,
+        "name": "Episode 24",
+        "air_date": "2024-04-18"
+      },
+      {
+        "tmdb_id": 5251254,
+        "season_number": 1,
+        "episode_number": 25,
+        "name": "Episode 25",
+        "air_date": "2024-04-25"
+      },
+      {
+        "tmdb_id": 5251255,
+        "season_number": 1,
+        "episode_number": 26,
+        "name": "Episode 26",
+        "air_date": "2024-05-02"
+      }
+    ]
+  },
+  "database_summary": {
+    "episode_records": 32,
+    "unique_episode_numbers": 29,
+    "duplicate_episode_numbers": [
+      {
+        "episode_number": 20,
+        "records": [
+          {
+            "id": "706cd37c-1976-4016-aead-ac1bb56fdf3e",
+            "tmdb_id": 0,
+            "name": "Episode 20"
+          },
+          {
+            "id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d",
+            "tmdb_id": 0,
+            "name": "Episode 20"
+          }
+        ]
+      },
+      {
+        "episode_number": 21,
+        "records": [
+          {
+            "id": "200b370b-efe9-4022-b034-eee4b8607a72",
+            "tmdb_id": 0,
+            "name": "Episode 21"
+          },
+          {
+            "id": "2be26373-2a99-4c88-ae4b-950b9713e258",
+            "tmdb_id": 0,
+            "name": "Episode 21"
+          }
+        ]
+      },
+      {
+        "episode_number": 28,
+        "records": [
+          {
+            "id": "49e1d1a8-07b0-4fa1-9a26-530544459787",
+            "tmdb_id": 0,
+            "name": "Episode 28"
+          },
+          {
+            "id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc",
+            "tmdb_id": 0,
+            "name": "Episode 28"
+          }
+        ]
+      }
+    ],
+    "missing_database_tmdb_ids": 32
+  },
+  "comparison": {
+    "matched_by_episode_number": 0,
+    "missing_database_tmdb_ids": 28,
+    "tmdb_id_mismatches": 0,
+    "not_found_in_official_season": 4,
+    "official_episodes_missing_from_database": 0
+  },
+  "database_episode_comparison": [
+    {
+      "database_record_id": "65b0c43e-fd7a-4ce2-8e08-59b96c89a548",
+      "episode_number": 1,
+      "database_name": "Episode 1",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4884983,
+      "official_name": "Episode 1",
+      "official_air_date": "2023-11-02",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "ea6acf33-78f6-4213-827c-9ee10890fc50",
+      "episode_number": 2,
+      "database_name": "Episode 2",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4885044,
+      "official_name": "Episode 2",
+      "official_air_date": "2023-11-09",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "fb3dba1a-cec8-43d0-9e7a-bc28b7b0daff",
+      "episode_number": 3,
+      "database_name": "Episode 3",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4885048,
+      "official_name": "Episode 3",
+      "official_air_date": "2023-11-16",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "41bcd8f1-5e8f-41cc-b337-b077ff699ba0",
+      "episode_number": 4,
+      "database_name": "Episode 4",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4929980,
+      "official_name": "Episode 4",
+      "official_air_date": "2023-11-23",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "44008bcf-583a-4212-99d8-27c32a534251",
+      "episode_number": 5,
+      "database_name": "Episode 5",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4929981,
+      "official_name": "Episode 5",
+      "official_air_date": "2023-11-30",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "8b1d1a42-5679-4899-ad58-f3ee46f67bbe",
+      "episode_number": 6,
+      "database_name": "Episode 6",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4938110,
+      "official_name": "Episode 6",
+      "official_air_date": "2023-12-07",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "b37b995c-8f14-46d5-a74c-81a40b640841",
+      "episode_number": 7,
+      "database_name": "Episode 7",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4975623,
+      "official_name": "Episode 7",
+      "official_air_date": "2023-12-14",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "71461291-00d6-42c5-b16f-2d0a1313c252",
+      "episode_number": 8,
+      "database_name": "Episode 8",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4975624,
+      "official_name": "Episode 8",
+      "official_air_date": "2023-12-21",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "1ccaa97e-37cc-4c39-992c-ac2ee579c66f",
+      "episode_number": 9,
+      "database_name": "Episode 9",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 4975625,
+      "official_name": "Episode 9",
+      "official_air_date": "2023-12-28",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "719142fe-3d09-4768-aa7b-173227860d29",
+      "episode_number": 10,
+      "database_name": "Episode 10",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5043341,
+      "official_name": "Episode 10",
+      "official_air_date": "2024-01-04",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "2adb7fba-706d-4acf-a3ce-39de30a3563b",
+      "episode_number": 11,
+      "database_name": "Episode 11",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5043345,
+      "official_name": "Episode 11",
+      "official_air_date": "2024-01-11",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "960a7343-13bf-4c44-a477-635fa8acd6b0",
+      "episode_number": 12,
+      "database_name": "Episode 12",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5043346,
+      "official_name": "Episode 12",
+      "official_air_date": "2024-01-18",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "0bed15ad-9e90-4180-818e-f4836bb265af",
+      "episode_number": 13,
+      "database_name": "Episode 13",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5100768,
+      "official_name": "Episode 13",
+      "official_air_date": "2024-01-25",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "a2ede339-4310-4b38-969e-85f60b41e5f0",
+      "episode_number": 14,
+      "database_name": "Episode 14",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5100769,
+      "official_name": "Episode 14",
+      "official_air_date": "2024-02-01",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "ab0fc6c2-21ec-4039-b7f9-b0476c2cf024",
+      "episode_number": 15,
+      "database_name": "Episode 15",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5118448,
+      "official_name": "Episode 15",
+      "official_air_date": "2024-02-08",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "a879cb8f-9d44-47d4-a2fa-56217d85e68d",
+      "episode_number": 16,
+      "database_name": "Episode 16",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5141712,
+      "official_name": "Episode 16",
+      "official_air_date": "2024-02-15",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "37e1a660-28ad-4b1f-af95-cd0a77ba7aa7",
+      "episode_number": 17,
+      "database_name": "Episode 17",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5153926,
+      "official_name": "Episode 17",
+      "official_air_date": "2024-02-22",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "ffecf83c-cf61-46a7-86ee-62af3fe277ff",
+      "episode_number": 18,
+      "database_name": "Episode 18",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5201078,
+      "official_name": "Episode 18",
+      "official_air_date": "2024-02-29",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "24cbd027-4681-416d-b6a7-7f3d5d2a086b",
+      "episode_number": 19,
+      "database_name": "Episode 19",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5201079,
+      "official_name": "Episode 19",
+      "official_air_date": "2024-03-07",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "706cd37c-1976-4016-aead-ac1bb56fdf3e",
+      "episode_number": 20,
+      "database_name": "Episode 20",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5211737,
+      "official_name": "Episode 20",
+      "official_air_date": "2024-03-14",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "ef887bc2-fe5a-4dbb-acd0-b4498db2367d",
+      "episode_number": 20,
+      "database_name": "Episode 20",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5211737,
+      "official_name": "Episode 20",
+      "official_air_date": "2024-03-14",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "200b370b-efe9-4022-b034-eee4b8607a72",
+      "episode_number": 21,
+      "database_name": "Episode 21",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5225449,
+      "official_name": "Episode 21",
+      "official_air_date": "2024-03-21",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "2be26373-2a99-4c88-ae4b-950b9713e258",
+      "episode_number": 21,
+      "database_name": "Episode 21",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5225449,
+      "official_name": "Episode 21",
+      "official_air_date": "2024-03-21",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "85ad8f63-d33f-4491-80cd-757843b203e0",
+      "episode_number": 22,
+      "database_name": "Episode 22",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5225454,
+      "official_name": "Episode 22",
+      "official_air_date": "2024-03-28",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "d21efa69-54cf-4ea4-9edc-7623cf1f054b",
+      "episode_number": 23,
+      "database_name": "Episode 23",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5251251,
+      "official_name": "Episode 23",
+      "official_air_date": "2024-04-04",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "b2a89bb9-31da-41a9-8156-15a0db9ee2a2",
+      "episode_number": 24,
+      "database_name": "Episode 24",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5251252,
+      "official_name": "Episode 24",
+      "official_air_date": "2024-04-18",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "cee90e74-9def-44aa-8658-950b52dc795d",
+      "episode_number": 25,
+      "database_name": "Episode 25",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5251254,
+      "official_name": "Episode 25",
+      "official_air_date": "2024-04-25",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "dd8ed210-b4cf-4e77-af95-28c0dafc6ed9",
+      "episode_number": 26,
+      "database_name": "Episode 26",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": 5251255,
+      "official_name": "Episode 26",
+      "official_air_date": "2024-05-02",
+      "status": "MISSING_DATABASE_TMDB_ID"
+    },
+    {
+      "database_record_id": "0cf0725b-2dc5-452b-b7c7-ba694195ae70",
+      "episode_number": 27,
+      "database_name": "Episode 27",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": null,
+      "official_name": null,
+      "official_air_date": null,
+      "status": "NOT_FOUND_IN_OFFICIAL_SEASON"
+    },
+    {
+      "database_record_id": "49e1d1a8-07b0-4fa1-9a26-530544459787",
+      "episode_number": 28,
+      "database_name": "Episode 28",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": null,
+      "official_name": null,
+      "official_air_date": null,
+      "status": "NOT_FOUND_IN_OFFICIAL_SEASON"
+    },
+    {
+      "database_record_id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc",
+      "episode_number": 28,
+      "database_name": "Episode 28",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": null,
+      "official_name": null,
+      "official_air_date": null,
+      "status": "NOT_FOUND_IN_OFFICIAL_SEASON"
+    },
+    {
+      "database_record_id": "00916647-9e15-4228-afdf-eff63df5f8cb",
+      "episode_number": 29,
+      "database_name": "Episode 29",
+      "database_tmdb_id": 0,
+      "official_tmdb_id": null,
+      "official_name": null,
+      "official_air_date": null,
+      "status": "NOT_FOUND_IN_OFFICIAL_SEASON"
+    }
+  ],
+  "official_episodes_missing_from_database": [],
+  "database_episodes_not_found_in_official_season": [
+    {
+      "id": "0cf0725b-2dc5-452b-b7c7-ba694195ae70",
+      "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+      "tmdb_id": 0,
+      "season_number": 1,
+      "episode_number": 27,
+      "name": "Episode 27"
+    },
+    {
+      "id": "49e1d1a8-07b0-4fa1-9a26-530544459787",
+      "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+      "tmdb_id": 0,
+      "season_number": 1,
+      "episode_number": 28,
+      "name": "Episode 28"
+    },
+    {
+      "id": "533ad773-d10a-44aa-bb3c-68c9ec118ecc",
+      "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+      "tmdb_id": 0,
+      "season_number": 1,
+      "episode_number": 28,
+      "name": "Episode 28"
+    },
+    {
+      "id": "00916647-9e15-4228-afdf-eff63df5f8cb",
+      "tv_show_id": "bc5cca54-e547-4bda-b2ae-976f1572ef03",
+      "tmdb_id": 0,
+      "season_number": 1,
+      "episode_number": 29,
+      "name": "Episode 29"
+    }
+  ]
+}
